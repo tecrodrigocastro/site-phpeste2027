@@ -13,8 +13,10 @@ export default {
   navFaq: 'FAQ',
   notifyMe: 'Quero ser avisado',
   presents: 'PHP-PB apresenta',
-  titleBefore: 'Tecnologia também tem',
+  titleBefore: 'Um',
   titleAccent: 'mar',
+  titleAfter: 'de',
+  titleEnd: 'tecnologia',
   description:
     'O PHPeste 2027 chega a João Pessoa para reunir a comunidade PHP do Nordeste em um evento com muito conteúdo, conexões e a energia única do nosso litoral.',
   dateTitle: '08 e 09 de outubro',

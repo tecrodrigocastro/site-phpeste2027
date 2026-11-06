@@ -10,7 +10,8 @@ import locale from '../locales/pt-br'
     </div>
 
     <h1 class="disp intro__title">
-      {{ locale.titleBefore }} <span class="acc intro__accent">{{ locale.titleAccent }}</span>
+      <span class="intro__line">{{ locale.titleBefore }} <span class="acc intro__accent">{{ locale.titleAccent }}</span> {{ locale.titleAfter }}</span>
+      <span class="intro__line intro__line--block">{{ locale.titleEnd }}</span>
     </h1>
 
     <p class="intro__text">{{ locale.description }}</p>
@@ -56,10 +57,12 @@ import locale from '../locales/pt-br'
   border: 3px solid #0b2d52; box-shadow: 3px 3px 0 #0b2d52;
 }
 .intro__title {
-  margin: 0; font-size: clamp(50px, 7.4vw, 108px); line-height: 0.96; letter-spacing: -0.01em;
+  margin: 0; font-size: clamp(50px, 7.4vw, 108px); line-height: 1.06; letter-spacing: -0.01em;
   color: #0b2d52; text-shadow: 4px 4px 0 #fff;
 }
 .intro__accent { color: #0e78c4; }
+.intro__line { white-space: nowrap; }
+.intro__line--block { display: block; }
 .intro__text {
   margin: 0; max-width: 30em; font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; color: #0b2d52;
 }
