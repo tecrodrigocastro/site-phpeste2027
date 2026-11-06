@@ -3,7 +3,7 @@ import HeroNav from '../components/HeroNav.vue'
 import HeroIntro from '../components/HeroIntro.vue'
 import HeroScene from '../components/HeroScene.vue'
 import HeroSea from '../components/HeroSea.vue'
-import TileDivider from '../components/TileDivider.vue'
+import TileDivider from '@/application/shared/components/TileDivider.vue'
 </script>
 
 <template>

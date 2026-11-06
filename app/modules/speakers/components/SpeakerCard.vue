@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { ArrowRight } from '@lucide/vue'
+import type { Speaker } from '../types'
+
+defineProps<{ speaker: Speaker }>()
+</script>
+
+<template>
+  <article class="card-lift speaker">
+    <div class="speaker__photo" :style="{ background: speaker.background }">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="38" r="17" fill="#0B2D52" />
+        <path d="M14 100c2-26 17-38 36-38s34 12 36 38z" fill="#0B2D52" />
+        <path d="M0 86 C20 80 40 92 60 86 S88 82 100 86 V100 H0Z" fill="#FFFFFF" opacity=".5" />
+      </svg>
+    </div>
+    <div class="speaker__footer">
+      <div class="speaker__info">
+        <div class="disp speaker__name">{{ speaker.name }}</div>
+        <div class="speaker__role">{{ speaker.role }}</div>
+      </div>
+      <span class="speaker__go" aria-hidden="true"><ArrowRight :size="18" :stroke-width="2.4" /></span>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+.card-lift { transition: transform 0.18s ease; }
+.card-lift:hover { transform: translate(-3px, -3px); }
+.speaker {
+  display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 16px;
+  background: #fff; color: #0b2d52; border: 3px solid #fff; box-shadow: 6px 6px 0 #f5b826;
+}
+.speaker__photo { position: relative; aspect-ratio: 1 / 1; border: 3px solid #0b2d52; overflow: hidden; }
+.speaker__photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.speaker__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px; }
+.speaker__info { min-width: 0; }
+.speaker__name { font-size: 18px; line-height: 1.2; }
+.speaker__role { font-size: 14px; color: #3d4f66; }
+.speaker__go {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; background: #0b2d52; color: #fff;
+}
+</style>

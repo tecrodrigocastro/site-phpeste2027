@@ -1,6 +1,7 @@
 import login from '../../../modules/login/locales/pt-br'
 import hero from '../../../modules/hero/locales/pt-br'
 import about from '../../../modules/about/locales/pt-br'
+import speakers from '../../../modules/speakers/locales/pt-br'
 
 // Every module's locale is registered here — see docs/ARCHITECTURE.md,
 // "Registro obrigatório". Add one import + one key per new module.
@@ -8,4 +9,5 @@ export default {
   login,
   hero,
   about,
+  speakers,
 }
