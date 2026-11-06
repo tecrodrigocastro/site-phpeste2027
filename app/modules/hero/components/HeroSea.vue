@@ -46,12 +46,12 @@ import locale from '../locales/pt-br'
 
 <style scoped>
 .land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(110px, 13vw, 190px); z-index: 3; }
-.hill--sertao { bottom: clamp(30px, 4vw, 70px); }
-.hill__monument--sepia {
-  left: 22%; bottom: 0; width: 70%;
+.hill--sertao { bottom: clamp(18px, 2.4vw, 40px); }
+.hill__monument.hill__monument--sepia {
+  left: 10%; bottom: -3%; width: 64%;
   filter: var(--monument-filter);
 }
-.cactus { position: absolute; left: 4%; bottom: -4%; width: 14%; z-index: 1; }
+.cactus { position: absolute; left: -6%; bottom: -4%; width: 14%; z-index: 1; }
 .sea { position: absolute; left: -5%; width: 110%; bottom: 0; z-index: 3; }
 .sea--1 { height: 150px; }
 .sea--2 { height: 104px; }
