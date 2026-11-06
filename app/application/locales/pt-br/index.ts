@@ -6,6 +6,9 @@ import schedule from '../../../modules/schedule/locales/pt-br'
 import venue from '../../../modules/venue/locales/pt-br'
 import communities from '../../../modules/communities/locales/pt-br'
 import sponsors from '../../../modules/sponsors/locales/pt-br'
+import faq from '../../../modules/faq/locales/pt-br'
+import notify from '../../../modules/notify/locales/pt-br'
+import footer from '../../../modules/footer/locales/pt-br'
 
 // Every module's locale is registered here — see docs/ARCHITECTURE.md,
 // "Registro obrigatório". Add one import + one key per new module.
@@ -18,4 +21,7 @@ export default {
   venue,
   communities,
   sponsors,
+  faq,
+  notify,
+  footer,
 }

@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import FaqItem from '../components/FaqItem.vue'
+import { useFaq } from '../composables/useFaq'
+import locale from '../locales/pt-br'
+
+const { entries } = useFaq()
+</script>
+
+<template>
+  <section id="faq" class="faq">
+    <div class="wrap faq__grid">
+      <div class="faq__intro">
+        <p class="eyebrow faq__eyebrow">{{ locale.eyebrow }}</p>
+        <h2 class="disp faq__title">
+          {{ locale.titleBefore }} <span class="acc faq__accent">{{ locale.titleAccent }}</span>
+        </h2>
+        <svg class="faq__palm" viewBox="-130 -110 260 440" aria-hidden="true"><use href="#palm" x="-130" y="-110" width="260" height="440" /></svg>
+      </div>
+      <div class="faq__list">
+        <FaqItem v-for="entry in entries" :key="entry.id" :entry="entry" />
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.faq { padding: 0 0 clamp(64px, 8vw, 112px); }
+.faq__grid { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 72px); }
+.faq__intro { flex: 1 1 min(300px, 100%); max-width: 420px; display: flex; flex-direction: column; gap: 18px; }
+.faq__intro p { margin: 0; }
+.faq__eyebrow { color: #0e78c4; }
+.faq__title { margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
+.faq__accent { color: #0e78c4; }
+.faq__palm { width: 130px; color: #0b2d52; margin-top: 12px; }
+.faq__list { flex: 2 1 min(420px, 100%); display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 860px) {
+  .faq__palm { display: none; }
+}
+</style>
