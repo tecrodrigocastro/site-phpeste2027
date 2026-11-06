@@ -9,7 +9,7 @@ describe('HeroView', () => {
     expect(h1.text()).toContain('Tecnologia também tem')
     expect(h1.get('.acc').text()).toBe('mar')
     expect(wrapper.text()).toContain('PHP-PB apresenta')
-    expect(wrapper.text()).toContain('Em breve')
+    expect(wrapper.text()).toContain('08 e 09 de outubro')
     expect(wrapper.text()).toContain('João Pessoa - PB')
     expect(wrapper.text()).toContain('Conheça o evento')
     expect(wrapper.findAll('a[href="#avise"]').length).toBeGreaterThanOrEqual(2)
