@@ -34,6 +34,7 @@ test.describe('theme switcher', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await goto('/', { waitUntil: 'hydration' })
     await group(page).getByRole('button', { name: 'Sertão' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sertao')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'sertao')
     await expect(group(page).getByRole('button', { name: 'Sertão' })).toHaveAttribute('aria-pressed', 'true')
@@ -45,6 +46,36 @@ test.describe('theme switcher', () => {
     await page.setViewportSize({ width: 390, height: 800 })
     await goto('/', { waitUntil: 'hydration' })
     await expect(group(page)).toBeVisible()
+    await group(page).getByRole('button', { name: 'Sertão' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sertao')
+  })
+
+  test('downloads the Sertão fonts only on the first switch', async ({ page, goto }) => {
+    const fontRequests: string[] = []
+    page.on('request', (r) => {
+      if (/rubik-dirt|lexend/i.test(r.url())) fontRequests.push(r.url())
+    })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await goto('/', { waitUntil: 'hydration' })
+    await page.waitForTimeout(500)
+    expect(fontRequests).toHaveLength(0)
+    await group(page).getByRole('button', { name: 'Sertão' }).click()
+    await expect.poll(() => fontRequests.length).toBeGreaterThan(0)
+  })
+
+  test('animates the swap with a view transition and ends in the new theme', async ({ page, goto }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await goto('/', { waitUntil: 'hydration' })
+    await group(page).getByRole('button', { name: 'Sertão' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sertao')
+    // depois da animação não sobra nenhuma transição pendente
+    await expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => String(a.effect && (a.effect as KeyframeEffect).pseudoElement).includes('view-transition')))).toBe(false)
+  })
+
+  test('swaps instantly when the user prefers reduced motion', async ({ page, goto }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await goto('/', { waitUntil: 'hydration' })
     await group(page).getByRole('button', { name: 'Sertão' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'sertao')
   })

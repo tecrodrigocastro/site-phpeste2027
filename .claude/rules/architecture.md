@@ -43,3 +43,5 @@ Cores e fontes vivem como variáveis CSS em `app/assets/css/main.css` (`:root`: 
 ### Temas Litoral e Sertão
 
 `:root` é o tema Litoral (padrão); `[data-theme='sertao']` em `main.css` redefine cores, fontes e os tokens de forma (`--bw` borda, `--sh` multiplicador da sombra dura, `--r-card`/`--r-btn` raios). Sombras duras são escritas `calc(5px * var(--sh))` e cantos `var(--r-card)`/`var(--r-btn)` — nunca valores fixos. Ilustrações específicas de um tema ficam **as duas no HTML** com `.only-litoral` / `.only-sertao` (o CSS esconde a do outro tema; nada de `v-if` por tema, para o HTML estático hidratar igual). O tema é aplicado antes da pintura por um script inline em `nuxt.config.ts` e trocado por `useTheme()` / `ThemeToggle.vue`; a escolha persiste em `localStorage` (`phpeste-theme`).
+
+A troca usa a View Transitions API (círculo que se expande a partir do botão, em `useTheme.setTheme`); sem suporte ou com `prefers-reduced-motion` é instantânea. As fontes do Sertão (`loadSertaoFonts`) só são baixadas no primeiro uso do tema.

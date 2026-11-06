@@ -157,3 +157,12 @@ body {
   border: var(--bw) solid var(--c-ink);
   box-shadow: calc(6px * var(--sh)) calc(6px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }
+
+/* Troca de tema: a nova página "vaza" em círculo (a animação roda em useTheme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
