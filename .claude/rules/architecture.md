@@ -39,3 +39,7 @@ Two layers, two different jobs — a UI change isn't done until both are green, 
 ## Design tokens (temas)
 
 Cores e fontes vivem como variáveis CSS em `app/assets/css/main.css` (`:root`: `--c-ink`, `--c-primary`, `--c-sky`, `--c-accent`, `--c-bg`, `--font-display`, `--font-body`…). Componentes usam `var(--c-…)`, nunca hex direto — assim um tema novo só precisa redefinir as variáveis. Exceção: `SvgSprites.vue` (arte das ilustrações) mantém hex próprio; temas trocam as cenas, não essas cores. Nome por papel (`--c-primary`), não por cor (`--c-blue`).
+
+### Temas Litoral e Sertão
+
+`:root` é o tema Litoral (padrão); `[data-theme='sertao']` em `main.css` redefine cores, fontes e os tokens de forma (`--bw` borda, `--sh` multiplicador da sombra dura, `--r-card`/`--r-btn` raios). Sombras duras são escritas `calc(5px * var(--sh))` e cantos `var(--r-card)`/`var(--r-btn)` — nunca valores fixos. Ilustrações específicas de um tema ficam **as duas no HTML** com `.only-litoral` / `.only-sertao` (o CSS esconde a do outro tema; nada de `v-if` por tema, para o HTML estático hidratar igual). O tema é aplicado antes da pintura por um script inline em `nuxt.config.ts` e trocado por `useTheme()` / `ThemeToggle.vue`; a escolha persiste em `localStorage` (`phpeste-theme`).

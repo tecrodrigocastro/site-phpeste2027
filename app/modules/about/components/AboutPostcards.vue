@@ -7,8 +7,11 @@ import locale from '../locales/pt-br'
     <div class="postcards__stage">
       <div class="hard postcard postcard--beach">
         <div class="postcard__photo postcard__photo--beach">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg class="only-litoral" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <use href="#beach" width="400" height="360" />
+          </svg>
+          <svg class="only-sertao" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <use href="#beach3" width="400" height="360" />
           </svg>
         </div>
         <div class="disp postcard__caption">{{ locale.postcardCaption }}</div>
@@ -16,13 +19,16 @@ import locale from '../locales/pt-br'
 
       <div class="hard postcard postcard--monument">
         <div class="postcard__photo postcard__photo--monument">
-          <svg viewBox="0 0 300 300" aria-hidden="true">
+          <svg class="only-sertao" viewBox="0 0 300 300" aria-hidden="true">
+            <use href="#sun3" x="60" y="20" width="190" height="190" style="color: var(--c-water)" />
+          </svg>
+          <svg class="only-litoral" viewBox="0 0 300 300" aria-hidden="true">
             <circle cx="190" cy="104" r="76" fill="var(--c-accent)" />
             <use href="#cloud" x="12" y="20" width="90" height="45" style="color: var(--c-white)" />
             <path d="M0 236 C70 220 150 240 300 212 V300 H0Z" fill="var(--c-water)" />
             <path d="M0 266 C90 250 180 268 300 248 V300 H0Z" fill="var(--c-ink)" />
           </svg>
-          <img src="/images/monumento-joao-pessoa.png" alt="" />
+          <img class="postcard__monument" src="/images/monumento-joao-pessoa.png" alt="" />
         </div>
       </div>
 
@@ -51,6 +57,7 @@ import locale from '../locales/pt-br'
 .postcard__photo--monument { position: relative; aspect-ratio: 1 / 1; background: var(--c-sky); }
 .postcard__photo--monument svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .postcard__photo--monument img { position: absolute; left: 8%; top: 16%; width: 84%; height: auto; }
-.postcard__caption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 20px; }
+.postcard__caption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: calc(20px * var(--disp-scale)); }
+.postcard__monument { filter: var(--monument-filter, none); }
 .stamp { position: absolute; right: 2%; top: -2%; width: 26%; transform: rotate(14deg); }
 </style>

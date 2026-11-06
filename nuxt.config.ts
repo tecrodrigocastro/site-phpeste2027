@@ -11,12 +11,23 @@ export default defineNuxtConfig({
     '@fontsource/inter/500.css',
     '@fontsource/inter/600.css',
     '@fontsource/inter/700.css',
+    '@fontsource/rubik-dirt/400.css',
+    '@fontsource/lexend/400.css',
+    '@fontsource/lexend/500.css',
+    '@fontsource/lexend/700.css',
     '~/assets/css/main.css',
   ],
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' },
       title: 'PHPeste 2027 — João Pessoa',
+      // Aplica o tema salvo antes da primeira pintura (evita piscar de tema).
+      script: [
+        {
+          innerHTML:
+            "try{var t=localStorage.getItem('phpeste-theme');if(t==='sertao')document.documentElement.setAttribute('data-theme',t)}catch(e){}",
+        },
+      ],
     },
   },
   // `nuxt generate`: só prerenderiza as rotas listadas. O login (template) linka

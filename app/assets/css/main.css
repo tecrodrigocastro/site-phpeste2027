@@ -23,9 +23,56 @@
   --c-muted: #3d4f66;      /* texto secundário */
   --c-muted-2: #4a5b70;
   --c-dash: #7c95af;       /* borda tracejada de espaços reservados */
+  --c-leaf: var(--c-ink-3); /* vegetação (cacto) das cenas do Sertão */
+  --c-accent-line: var(--c-accent); /* sublinhado ondulado de .acc */
   --font-display: 'Caprasimo', 'Cooper Black', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  /* Forma: Litoral é "adesivo" (borda grossa, sombra dura, cantos retos). */
+  --bw: 3px;               /* espessura de borda */
+  --sh: 1;                 /* multiplicador da sombra dura (0 = sem sombra) */
+  --r-card: 0;
+  --r-btn: 0;
+  --disp-scale: 1;         /* fontes de display do Sertão são mais largas */
+  --monument-filter: none;
 }
+
+/* Tema "Sertão": tons terrosos, bordas finas, cantos arredondados, sem sombra dura. */
+[data-theme='sertao'] {
+  --c-ink: #3b1708;
+  --c-ink-2: #2a1409;
+  --c-ink-3: #4a1d0c;
+  --c-primary: #a94a1a;
+  --c-primary-2: #b8561f;
+  --c-primary-d: #7f3512;
+  --c-sky: #e9b949;
+  --c-sky-2: #efc667;
+  --c-sky-3: #f6dfa6;
+  --c-sky-4: #f3dcaa;
+  --c-accent: #f6cf5f;
+  --c-accent-line: #a94a1a;
+  --c-leaf: #5e6b2c;
+  --c-water: #c4602e;
+  --c-water-2: #9e4520;
+  --c-tint: #ebd3a2;
+  --c-bg: #fbf3e1;
+  --c-white: #fff9ec;
+  --c-muted: #5a3520;
+  --c-muted-2: #6b3f22;
+  --c-dash: #a7774a;
+  --font-display: 'Rubik Dirt', 'Rockwell', Georgia, serif;
+  --font-body: 'Lexend', system-ui, sans-serif;
+  --bw: 2px;
+  --sh: 0;
+  --r-card: 20px;
+  --r-btn: 999px;
+  --disp-scale: 0.78;
+  --monument-filter: grayscale(1) sepia(1) hue-rotate(-18deg) saturate(2.6) contrast(1.05) brightness(0.82);
+}
+
+/* Cenas e ilustrações por tema: os dois lados ficam no HTML (sem v-if, para a
+   página estática hidratar igual) e o CSS mostra só o do tema ativo. */
+[data-theme='sertao'] .only-litoral { display: none !important; }
+:root:not([data-theme='sertao']) .only-sertao { display: none !important; }
 
 body {
   margin: 0;
@@ -60,7 +107,7 @@ body {
 }
 
 .acc {
-  text-decoration: underline wavy var(--c-accent) 3px;
+  text-decoration: underline wavy var(--c-accent-line) 3px;
   text-underline-offset: 0.16em;
   text-decoration-skip-ink: none;
 }
@@ -107,6 +154,6 @@ body {
 
 /* Card "adesivo": borda navy + sombra dura. */
 .hard {
-  border: 3px solid var(--c-ink);
-  box-shadow: 6px 6px 0 var(--c-ink);
+  border: var(--bw) solid var(--c-ink);
+  box-shadow: calc(6px * var(--sh)) calc(6px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }

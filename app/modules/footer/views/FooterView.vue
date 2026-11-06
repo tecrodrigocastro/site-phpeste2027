@@ -8,7 +8,7 @@ const { navLinks, socials, communityUrl } = useFooter()
 
 <template>
   <footer id="contato" class="site-footer">
-    <svg class="footer__waves" viewBox="0 0 100 40" fill="none" stroke="var(--c-water)" stroke-width="3" aria-hidden="true">
+    <svg class="footer__waves only-litoral" viewBox="0 0 100 40" fill="none" stroke="var(--c-water)" stroke-width="3" aria-hidden="true">
       <path d="M0 8 Q12 0 25 8 T50 8 T75 8 T100 8" />
       <path d="M0 20 Q12 12 25 20 T50 20 T75 20 T100 20" />
       <path d="M0 32 Q12 24 25 32 T50 32 T75 32 T100 32" />
@@ -51,12 +51,12 @@ const { navLinks, socials, communityUrl } = useFooter()
 .footer__grid { position: relative; display: flex; flex-wrap: wrap; gap: 40px 64px; padding-top: 64px; padding-bottom: 48px; }
 .footer__brand { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 18px; }
 .footer__brand p { margin: 0; color: var(--c-sky); }
-.footer__badge { align-self: flex-start; padding: 10px 14px; background: var(--c-white); border: 3px solid var(--c-accent); box-shadow: 4px 4px 0 var(--c-accent); }
+.footer__badge { align-self: flex-start; padding: 10px 14px; background: var(--c-white); border: var(--bw) solid var(--c-accent); box-shadow: calc(4px * var(--sh)) calc(4px * var(--sh)) 0 var(--c-accent);  border-radius: var(--r-card); }
 .footer__badge img { display: block; height: auto; }
 .footer__socials { display: flex; gap: 12px; }
 .footer__social {
   display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
-  border: 3px solid var(--c-sky); color: var(--c-white);
+  border: var(--bw) solid var(--c-sky); color: var(--c-white); border-radius: var(--r-btn);
 }
 .footer__col { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
 .footer__col h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 20px; color: var(--c-accent); font-weight: 400; }

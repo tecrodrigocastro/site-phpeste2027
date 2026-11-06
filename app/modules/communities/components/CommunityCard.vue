@@ -23,12 +23,12 @@ defineProps<{ community: Community; rotation: number }>()
 <style scoped>
 .community {
   position: relative; display: flex; align-items: center; justify-content: center;
-  aspect-ratio: 280 / 164; padding: 6px; background: var(--c-white); border: 3px solid var(--c-ink);
-  box-shadow: 5px 5px 0 var(--c-ink); transform: rotate(var(--rotation));
+  aspect-ratio: 280 / 164; padding: 6px; background: var(--c-white); border: var(--bw) solid var(--c-ink);
+  box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-ink); transform: rotate(var(--rotation)); border-radius: var(--r-card);
   transition: transform 0.18s ease;
 }
 .community:hover { transform: rotate(var(--rotation)) translate(-3px, -3px); }
-.community--host { box-shadow: 5px 5px 0 var(--c-accent); }
+.community--host { box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-accent);  border-radius: var(--r-card); }
 .community__logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .community__badge {
   position: absolute; left: 10px; top: -14px; padding: 3px 10px; background: var(--c-accent); color: var(--c-ink);

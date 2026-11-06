@@ -40,10 +40,13 @@ const { date, place } = useVenueInfo()
           </div>
         </div>
         <div class="venue__art">
-          <svg class="venue__beach" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg class="venue__beach only-litoral" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <use href="#beach" width="400" height="360" />
           </svg>
-          <svg class="venue__sun" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
+          <svg class="venue__beach only-sertao" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <use href="#beach3" width="400" height="360" />
+          </svg>
+          <svg class="venue__sun only-litoral" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
         </div>
       </div>
     </div>
@@ -54,7 +57,7 @@ const { date, place } = useVenueInfo()
 .venue { position: relative; padding: clamp(56px, 7vw, 104px) 0; }
 .venue__card {
   display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden;
-  background: var(--c-white); box-shadow: 10px 10px 0 var(--c-ink);
+  background: var(--c-white); box-shadow: calc(10px * var(--sh)) calc(10px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }
 .venue__text {
   flex: 1 1 min(420px, 100%); display: flex; flex-direction: column; justify-content: center;
@@ -68,7 +71,7 @@ const { date, place } = useVenueInfo()
 .venue__chips { display: flex; flex-wrap: wrap; gap: 14px; }
 .chip {
   display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px;
-  background: var(--c-tint); border: 3px solid var(--c-ink);
+  background: var(--c-tint); border: var(--bw) solid var(--c-ink);
 }
 .chip__icon {
   display: inline-flex; align-items: center; justify-content: center;

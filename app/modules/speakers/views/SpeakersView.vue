@@ -12,7 +12,10 @@ const { speakers } = useSpeakers()
   <TileDivider />
   <section id="palestrantes" class="speakers">
     <div class="speakers__burst" aria-hidden="true" />
-    <svg class="speakers__sun" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
+    <svg class="speakers__sun only-litoral" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
+    <svg class="speakers__sun only-sertao" viewBox="0 0 200 200" aria-hidden="true">
+      <use href="#sun3" width="200" height="200" style="color: var(--c-accent)" />
+    </svg>
     <svg class="speakers__town" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <use href="#church" width="1200" height="140" />
     </svg>
@@ -84,13 +87,13 @@ const { speakers } = useSpeakers()
 .speakers__nav { display: flex; gap: 12px; }
 .speakers__arrow {
   display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px;
-  border: 3px solid var(--c-white); background: transparent; color: var(--c-white); cursor: default;
+  border: var(--bw) solid var(--c-white); background: transparent; color: var(--c-white); cursor: default; border-radius: var(--r-btn);
 }
 .speakers__arrow--next { background: var(--c-accent); color: var(--c-ink); }
 .speakers__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 26px; }
 .speakers__cta {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px;
-  background: var(--c-accent); color: var(--c-ink); border: 3px solid var(--c-white); box-shadow: 5px 5px 0 var(--c-white);
+  background: var(--c-accent); color: var(--c-ink); border: var(--bw) solid var(--c-white); box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-white); border-radius: var(--r-btn);
   font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 @media (max-width: 860px) {

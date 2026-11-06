@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Menu, X } from '@lucide/vue'
+import ThemeToggle from '@/application/shared/components/ThemeToggle.vue'
 import { useHeroNav } from '../composables/useHeroNav'
 import locale from '../locales/pt-br'
 
@@ -18,6 +19,7 @@ const { menuOpen, links, toggleMenu, closeMenu } = useHeroNav()
       </nav>
 
       <div class="hero-header__actions">
+        <ThemeToggle :label="locale.themeLabel" :litoral="locale.themeLitoral" :sertao="locale.themeSertao" />
         <a class="hero-btn hero-nav-cta" href="#avise">{{ locale.notifyMe }}</a>
         <button
           type="button"
@@ -61,19 +63,19 @@ const { menuOpen, links, toggleMenu, closeMenu } = useHeroNav()
 .hero-header__actions { display: flex; align-items: center; gap: 8px; }
 .hero-nav-cta {
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px;
-  background: var(--c-accent); color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 4px 4px 0 var(--c-ink);
-  font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  background: var(--c-accent); color: var(--c-ink); border: var(--bw) solid var(--c-ink); box-shadow: calc(4px * var(--sh)) calc(4px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-btn);
+  font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
 }
 
 .hero-burger {
   display: none; width: 48px; height: 48px; align-items: center; justify-content: center;
-  border: 3px solid var(--c-ink); background: var(--c-white); color: var(--c-ink); cursor: pointer;
+  border: var(--bw) solid var(--c-ink); background: var(--c-white); color: var(--c-ink); cursor: pointer; border-radius: var(--r-btn);
 }
 
 .hero-mobile { padding-bottom: 12px; }
 .hero-mobile nav {
   display: flex; flex-direction: column; gap: 2px; padding: 10px;
-  background: var(--c-white); border: 3px solid var(--c-ink); box-shadow: 6px 6px 0 var(--c-ink);
+  background: var(--c-white); border: var(--bw) solid var(--c-ink); box-shadow: calc(6px * var(--sh)) calc(6px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }
 .hero-mobile a {
   display: flex; align-items: center; min-height: 46px; padding: 0 12px;
@@ -81,7 +83,7 @@ const { menuOpen, links, toggleMenu, closeMenu } = useHeroNav()
   letter-spacing: 0.1em; font-size: 14px;
 }
 .hero-mobile .hero-mobile__cta {
-  justify-content: center; min-height: 50px; margin-top: 6px; background: var(--c-accent); border: 3px solid var(--c-ink);
+  justify-content: center; min-height: 50px; margin-top: 6px; background: var(--c-accent); border: var(--bw) solid var(--c-ink);
 }
 
 @media (max-width: 860px) {
