@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import HeroSprites from '../components/HeroSprites.vue'
 import HeroNav from '../components/HeroNav.vue'
 import HeroIntro from '../components/HeroIntro.vue'
 import HeroScene from '../components/HeroScene.vue'
@@ -8,8 +7,6 @@ import TileDivider from '../components/TileDivider.vue'
 </script>
 
 <template>
-  <HeroSprites />
-
   <!-- HERO: amanhecer em João Pessoa -->
   <section id="topo" class="hero-section">
     <HeroNav />
