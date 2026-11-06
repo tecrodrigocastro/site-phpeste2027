@@ -5,7 +5,20 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@pinia/nuxt'],
-  css: ['~/assets/css/main.css'],
+  css: [
+    '@fontsource/caprasimo/400.css',
+    '@fontsource/inter/400.css',
+    '@fontsource/inter/500.css',
+    '@fontsource/inter/600.css',
+    '@fontsource/inter/700.css',
+    '~/assets/css/main.css',
+  ],
+  app: {
+    head: {
+      htmlAttrs: { lang: 'pt-BR' },
+      title: 'PHPeste 2027 — João Pessoa',
+    },
+  },
   vite: {
     plugins: [tailwindcss()]
   },

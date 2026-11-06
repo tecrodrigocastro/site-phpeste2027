@@ -1,2 +1,89 @@
 @import 'tailwindcss';
 @plugin 'daisyui';
+
+/* Tokens e utilitários do design "Amanhecer em João Pessoa" (PHPeste 2027). */
+:root {
+  --phpeste-navy: #0b2d52;
+  --phpeste-blue: #0e78c4;
+  --phpeste-sky: #8dd0f3;
+  --phpeste-yellow: #f5b826;
+  --phpeste-sand: #f9f6ee;
+}
+
+body {
+  margin: 0;
+  background: var(--phpeste-sand);
+  color: var(--phpeste-navy);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.wrap {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.disp {
+  font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.acc {
+  text-decoration: underline wavy #f5b826 3px;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: none;
+}
+
+.hero-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.hero-btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+@keyframes spinc {
+  from { transform: translate(-50%, -50%) rotate(0); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(-14px); }
+  50% { transform: translateX(14px); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-26px); }
+}
+@keyframes fly {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(22px, -8px); }
+}
+
+.burst { animation: spinc 200s linear infinite; }
+.drift { animation: drift 14s ease-in-out infinite; }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+.sway1 { animation: sway 9s ease-in-out infinite; }
+.sway2 { animation: sway 7s ease-in-out infinite reverse; }
+.sway3 { animation: sway 6s ease-in-out infinite; }
+.fly { animation: fly 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .burst, .drift, .bob, .sway1, .sway2, .sway3, .fly { animation: none !important; }
+}
