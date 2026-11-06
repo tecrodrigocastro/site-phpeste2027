@@ -48,7 +48,7 @@ import locale from '../locales/pt-br'
 
 <style scoped>
 .intro {
-  position: relative; z-index: 5; flex: 1 1 min(500px, 100%);
+  position: relative; z-index: 5; flex: 1 1 min(500px, 100%); min-width: min-content;
   display: flex; flex-direction: column; gap: 26px;
 }
 .intro__eyebrow {
