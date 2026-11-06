@@ -5,6 +5,7 @@ import SpeakersView from '@/modules/speakers/views/SpeakersView.vue'
 import ScheduleView from '@/modules/schedule/views/ScheduleView.vue'
 import VenueView from '@/modules/venue/views/VenueView.vue'
 import CommunitiesView from '@/modules/communities/views/CommunitiesView.vue'
+import SponsorsView from '@/modules/sponsors/views/SponsorsView.vue'
 </script>
 
 <template>
@@ -14,4 +15,5 @@ import CommunitiesView from '@/modules/communities/views/CommunitiesView.vue'
   <ScheduleView />
   <VenueView />
   <CommunitiesView />
+  <SponsorsView />
 </template>

@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import type { SponsorSlot } from '../types'
+import locale from '../locales/pt-br'
+
+defineProps<{ slot: SponsorSlot }>()
+</script>
+
+<template>
+  <li class="slot" :class="{ 'slot--placeholder': slot.kind === 'placeholder' }">
+    <template v-if="slot.kind === 'sponsor'">
+      <a v-if="slot.sponsor.url" :href="slot.sponsor.url" target="_blank" rel="noopener" class="slot__link">
+        <img :src="slot.sponsor.logo" :alt="slot.sponsor.name" loading="lazy" />
+      </a>
+      <img v-else :src="slot.sponsor.logo" :alt="slot.sponsor.name" loading="lazy" />
+    </template>
+    <span v-else>{{ locale.placeholder }}</span>
+  </li>
+</template>
+
+<style scoped>
+.slot {
+  display: flex; align-items: center; justify-content: center; min-height: 112px;
+  background: #fff; border: 3px solid #0b2d52; padding: 12px;
+}
+.slot--placeholder {
+  border: 3px dashed #7c95af; color: #4a5b70; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.slot img { display: block; max-width: 100%; max-height: 88px; object-fit: contain; }
+.slot__link { display: flex; align-items: center; justify-content: center; width: 100%; }
+</style>
