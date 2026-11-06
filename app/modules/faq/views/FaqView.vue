@@ -4,6 +4,25 @@ import { useFaq } from '../composables/useFaq'
 import locale from '../locales/pt-br'
 
 const { entries } = useFaq()
+
+// FAQPage: perguntas e respostas legíveis por buscadores e assistentes de IA.
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: 'pt-BR',
+        mainEntity: entries.map((entry) => ({
+          '@type': 'Question',
+          name: entry.question,
+          acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+        })),
+      }),
+    },
+  ],
+})
 </script>
 
 <template>

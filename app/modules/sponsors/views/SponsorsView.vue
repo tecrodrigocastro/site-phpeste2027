@@ -18,7 +18,7 @@ const { slots } = useSponsors()
           </h2>
           <p>{{ locale.description }}</p>
         </div>
-        <a class="hero-btn sponsors__cta" :href="locale.ctaHref">
+        <a class="hero-btn sponsors__cta" :href="locale.ctaHref" target="_blank" rel="noopener">
           {{ locale.cta }}
           <ArrowRight :size="18" :stroke-width="2.6" aria-hidden="true" />
         </a>
