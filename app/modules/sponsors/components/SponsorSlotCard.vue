@@ -20,10 +20,10 @@ defineProps<{ slot: SponsorSlot }>()
 <style scoped>
 .slot {
   display: flex; align-items: center; justify-content: center; min-height: 112px;
-  background: #fff; border: 3px solid #0b2d52; padding: 12px;
+  background: var(--c-white); border: 3px solid var(--c-ink); padding: 12px;
 }
 .slot--placeholder {
-  border: 3px dashed #7c95af; color: #4a5b70; font-size: 13px; font-weight: 700;
+  border: 3px dashed var(--c-dash); color: var(--c-muted-2); font-size: 13px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .slot img { display: block; max-width: 100%; max-height: 88px; object-fit: contain; }

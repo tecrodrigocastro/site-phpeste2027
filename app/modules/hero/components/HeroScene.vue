@@ -3,19 +3,19 @@
   <div class="scene">
     <div
       class="burst scene__burst"
-      style="background: repeating-conic-gradient(#8dd0f3 0 6deg, #a9ddf8 6deg 12deg)"
+      style="background: repeating-conic-gradient(var(--c-sky) 0 6deg, var(--c-sky-2) 6deg 12deg)"
     />
     <svg viewBox="0 0 600 564" class="scene__art" aria-hidden="true">
-      <g class="drift"><use href="#cloud" x="10" y="64" width="140" height="70" style="color: #fff" /></g>
+      <g class="drift"><use href="#cloud" x="10" y="64" width="140" height="70" style="color: var(--c-white)" /></g>
       <g class="drift" style="animation-delay: -6s">
-        <use href="#cloud" x="440" y="26" width="120" height="60" style="color: #fff" />
+        <use href="#cloud" x="440" y="26" width="120" height="60" style="color: var(--c-white)" />
       </g>
-      <circle cx="300" cy="300" r="190" fill="#F5B826" stroke="#0B2D52" stroke-width="4" />
-      <circle cx="300" cy="300" r="160" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" />
-      <circle cx="300" cy="300" r="130" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" />
+      <circle cx="300" cy="300" r="190" fill="var(--c-accent)" stroke="var(--c-ink)" stroke-width="4" />
+      <circle cx="300" cy="300" r="160" fill="none" stroke="var(--c-white)" stroke-opacity=".6" stroke-width="3" />
+      <circle cx="300" cy="300" r="130" fill="none" stroke="var(--c-white)" stroke-opacity=".6" stroke-width="3" />
       <g class="fly">
-        <use href="#bird" x="96" y="170" width="46" height="19" style="color: #0b2d52" />
-        <use href="#bird" x="150" y="204" width="30" height="13" style="color: #0b2d52" />
+        <use href="#bird" x="96" y="170" width="46" height="19" style="color: var(--c-ink)" />
+        <use href="#bird" x="150" y="204" width="30" height="13" style="color: var(--c-ink)" />
       </g>
     </svg>
   </div>

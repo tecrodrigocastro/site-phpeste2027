@@ -21,7 +21,7 @@ import TileDivider from '@/application/shared/components/TileDivider.vue'
 </template>
 
 <style scoped>
-.hero-section { position: relative; overflow: hidden; background: #8dd0f3; }
+.hero-section { position: relative; overflow: hidden; background: var(--c-sky); }
 .hero-section__grid {
   display: flex; flex-wrap: wrap; align-items: center; gap: clamp(8px, 2vw, 32px);
   padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(96px, 10vw, 130px);

@@ -55,33 +55,33 @@ const { menuOpen, links, toggleMenu, closeMenu } = useHeroNav()
   display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px);
   font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
 }
-.hero-nav a { color: #0b2d52; text-decoration: none; }
-.hero-nav a:hover { color: #0e78c4; }
+.hero-nav a { color: var(--c-ink); text-decoration: none; }
+.hero-nav a:hover { color: var(--c-primary); }
 
 .hero-header__actions { display: flex; align-items: center; gap: 8px; }
 .hero-nav-cta {
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px;
-  background: #f5b826; color: #0b2d52; border: 3px solid #0b2d52; box-shadow: 4px 4px 0 #0b2d52;
+  background: var(--c-accent); color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 4px 4px 0 var(--c-ink);
   font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 
 .hero-burger {
   display: none; width: 48px; height: 48px; align-items: center; justify-content: center;
-  border: 3px solid #0b2d52; background: #fff; color: #0b2d52; cursor: pointer;
+  border: 3px solid var(--c-ink); background: var(--c-white); color: var(--c-ink); cursor: pointer;
 }
 
 .hero-mobile { padding-bottom: 12px; }
 .hero-mobile nav {
   display: flex; flex-direction: column; gap: 2px; padding: 10px;
-  background: #fff; border: 3px solid #0b2d52; box-shadow: 6px 6px 0 #0b2d52;
+  background: var(--c-white); border: 3px solid var(--c-ink); box-shadow: 6px 6px 0 var(--c-ink);
 }
 .hero-mobile a {
   display: flex; align-items: center; min-height: 46px; padding: 0 12px;
-  color: #0b2d52; text-decoration: none; font-weight: 700; text-transform: uppercase;
+  color: var(--c-ink); text-decoration: none; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.1em; font-size: 14px;
 }
 .hero-mobile .hero-mobile__cta {
-  justify-content: center; min-height: 50px; margin-top: 6px; background: #f5b826; border: 3px solid #0b2d52;
+  justify-content: center; min-height: 50px; margin-top: 6px; background: var(--c-accent); border: 3px solid var(--c-ink);
 }
 
 @media (max-width: 860px) {

@@ -38,17 +38,17 @@ const links = useAboutLinks()
 <style scoped>
 .about-text { flex: 1 1 min(420px, 100%); display: flex; flex-direction: column; gap: 22px; order: 1; }
 .about-text p { margin: 0; }
-.about-text__eyebrow { color: #0e78c4; }
+.about-text__eyebrow { color: var(--c-primary); }
 .about-text__title {
   margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: 1; letter-spacing: -0.005em;
 }
-.about-text__accent { color: #0e78c4; }
+.about-text__accent { color: var(--c-primary); }
 .about-text__actions { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
 .about-btn {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 24px;
-  border: 3px solid #0b2d52; box-shadow: 5px 5px 0 #0b2d52; font-weight: 700; font-size: 14px;
+  border: 3px solid var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink); font-weight: 700; font-size: 14px;
   letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
-.about-btn--primary { background: #0e78c4; color: #fff; }
-.about-btn--secondary { background: #fff; color: #0b2d52; }
+.about-btn--primary { background: var(--c-primary); color: var(--c-white); }
+.about-btn--secondary { background: var(--c-white); color: var(--c-ink); }
 </style>

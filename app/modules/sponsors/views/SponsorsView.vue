@@ -40,12 +40,12 @@ const { slots } = useSponsors()
 .sponsors__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .sponsors__intro { flex: 1 1 min(360px, 100%); max-width: 680px; display: flex; flex-direction: column; gap: 18px; }
 .sponsors__intro p { margin: 0; }
-.sponsors__eyebrow { color: #0e78c4; }
+.sponsors__eyebrow { color: var(--c-primary); }
 .sponsors__title { margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: 1; }
-.sponsors__accent { color: #0e78c4; }
+.sponsors__accent { color: var(--c-primary); }
 .sponsors__cta {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px;
-  background: #fff; color: #0b2d52; border: 3px solid #0b2d52; box-shadow: 5px 5px 0 #0b2d52;
+  background: var(--c-white); color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink);
   font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 .sponsors__grid {

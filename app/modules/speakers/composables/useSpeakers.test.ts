@@ -5,7 +5,7 @@ describe('useSpeakers', () => {
   it('returns four placeholder speakers with the design backgrounds', () => {
     const { speakers } = useSpeakers()
     expect(speakers).toHaveLength(4)
-    expect(speakers.map((s) => s.background)).toEqual(['#8DD0F3', '#F5B826', '#E8F4FC', '#8DD0F3'])
+    expect(speakers.map((s) => s.background)).toEqual(['var(--c-sky)', 'var(--c-accent)', 'var(--c-tint)', 'var(--c-sky)'])
     expect(new Set(speakers.map((s) => s.id)).size).toBe(4)
   })
 })

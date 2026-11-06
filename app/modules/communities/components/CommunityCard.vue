@@ -23,21 +23,21 @@ defineProps<{ community: Community; rotation: number }>()
 <style scoped>
 .community {
   position: relative; display: flex; align-items: center; justify-content: center;
-  aspect-ratio: 280 / 164; padding: 6px; background: #fff; border: 3px solid #0b2d52;
-  box-shadow: 5px 5px 0 #0b2d52; transform: rotate(var(--rotation));
+  aspect-ratio: 280 / 164; padding: 6px; background: var(--c-white); border: 3px solid var(--c-ink);
+  box-shadow: 5px 5px 0 var(--c-ink); transform: rotate(var(--rotation));
   transition: transform 0.18s ease;
 }
 .community:hover { transform: rotate(var(--rotation)) translate(-3px, -3px); }
-.community--host { box-shadow: 5px 5px 0 #f5b826; }
+.community--host { box-shadow: 5px 5px 0 var(--c-accent); }
 .community__logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .community__badge {
-  position: absolute; left: 10px; top: -14px; padding: 3px 10px; background: #f5b826; color: #0b2d52;
-  border: 2px solid #0b2d52; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  position: absolute; left: 10px; top: -14px; padding: 3px 10px; background: var(--c-accent); color: var(--c-ink);
+  border: 2px solid var(--c-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
 }
 .community__host { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; }
 .community__host img { display: block; height: 78%; width: auto; max-width: 58%; object-fit: contain; }
 .community__host-name {
-  font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(22px, 2.3vw, 32px);
-  line-height: 1; letter-spacing: 0.02em; color: #0b3a6b; text-align: left;
+  font-family: var(--font-body); font-weight: 800; font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1; letter-spacing: 0.02em; color: var(--c-ink-3); text-align: left;
 }
 </style>
