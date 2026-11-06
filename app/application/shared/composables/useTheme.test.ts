@@ -24,7 +24,7 @@ describe('useTheme', () => {
 
   it('setTheme troca o atributo data-theme e persiste a escolha', async () => {
     const { theme, setTheme } = await harness()
-    setTheme('sertao')
+    await setTheme('sertao')
     expect(theme.value).toBe('sertao')
     expect(document.documentElement.getAttribute('data-theme')).toBe('sertao')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('sertao')

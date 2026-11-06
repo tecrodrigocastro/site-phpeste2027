@@ -6,6 +6,11 @@ const props = defineProps<{ label: string; litoral: string; sertao: string }>()
 const { theme, setTheme, sync } = useTheme()
 onMounted(sync)
 
+function onPick(id: Theme, event: MouseEvent) {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  void setTheme(id, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+}
+
 const options: { id: Theme; key: 'litoral' | 'sertao' }[] = [
   { id: 'litoral', key: 'litoral' },
   { id: 'sertao', key: 'sertao' },
@@ -21,7 +26,7 @@ const options: { id: Theme; key: 'litoral' | 'sertao' }[] = [
       class="theme-toggle__btn"
       :data-theme-option="option.id"
       :aria-pressed="theme === option.id"
-      @click="setTheme(option.id)"
+      @click="onPick(option.id, $event)"
     >
       {{ props[option.key] }}
     </button>

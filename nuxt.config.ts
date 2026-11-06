@@ -11,10 +11,6 @@ export default defineNuxtConfig({
     '@fontsource/inter/500.css',
     '@fontsource/inter/600.css',
     '@fontsource/inter/700.css',
-    '@fontsource/rubik-dirt/400.css',
-    '@fontsource/lexend/400.css',
-    '@fontsource/lexend/500.css',
-    '@fontsource/lexend/700.css',
     '~/assets/css/main.css',
   ],
   app: {
