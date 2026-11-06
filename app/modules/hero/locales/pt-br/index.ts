@@ -17,7 +17,7 @@ export default {
   titleAccent: 'mar',
   description:
     'O PHPeste 2027 chega a João Pessoa para reunir a comunidade PHP do Nordeste em um evento com muito conteúdo, conexões e a energia única do nosso litoral.',
-  dateTitle: 'Em breve',
+  dateTitle: '08 e 09 de outubro',
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',
   placeSubtitle: 'Sol, código e gente boa',
