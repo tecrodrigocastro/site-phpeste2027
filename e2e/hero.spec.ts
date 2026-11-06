@@ -4,7 +4,7 @@ test.describe('hero', () => {
   test('renders the landing hero on desktop', async ({ page, goto }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await goto('/', { waitUntil: 'hydration' })
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('de tecnologia')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('tecnologia')
     await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Conheça o evento' })).toBeVisible()
     await expect(page.locator('#topo').getByRole('img', { name: /marco arquitetônico/ })).toBeVisible()

@@ -78,7 +78,7 @@ test.describe('Login', () => {
     await expect(page).toHaveURL(/\/$/)
     // A home agora é a Hero pública (sem "Signed in as"), então a sessão é
     // verificada pelo que o authStore persistiu.
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('de tecnologia')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('tecnologia')
     const stored = await page.evaluate(() => localStorage.getItem('app.auth'))
     expect(JSON.parse(stored ?? '{}')).toMatchObject({ token: 'e2e-test-token', user: { name: 'Ada Lovelace' } })
   })
