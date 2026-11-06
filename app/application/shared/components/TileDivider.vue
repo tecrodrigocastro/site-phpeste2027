@@ -1,13 +1,20 @@
 <template>
-  <!-- Faixa de azulejo -->
-  <svg class="tile" width="100%" height="36" aria-hidden="true">
-    <rect width="100%" height="36" fill="url(#tile)" />
-  </svg>
+  <!-- Faixa de azulejo (Litoral) / zigue-zague de renda (Sertão) -->
+  <div class="tile-divider">
+    <svg class="tile only-litoral" width="100%" height="36" aria-hidden="true">
+      <rect width="100%" height="36" fill="url(#tile)" />
+    </svg>
+    <div class="zig only-sertao" aria-hidden="true" />
+  </div>
 </template>
 
 <style scoped>
 .tile {
   display: block; box-sizing: content-box; height: 36px;
-  border-top: 3px solid var(--c-ink); border-bottom: 3px solid var(--c-ink);
+  border-top: var(--bw) solid var(--c-ink); border-bottom: var(--bw) solid var(--c-ink);
+}
+.zig {
+  height: 20px; background-color: var(--c-ink);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20'><rect width='40' height='20' fill='%233B1708'/><path d='M0 20L10 4L20 20Z' fill='%23E9B949'/><path d='M20 20L30 4L40 20Z' fill='%23C4602E'/></svg>");
 }
 </style>

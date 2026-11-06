@@ -2,10 +2,10 @@
   <!-- Sol com raios giratórios, nuvens e gaivotas -->
   <div class="scene">
     <div
-      class="burst scene__burst"
+      class="burst scene__burst only-litoral"
       style="background: repeating-conic-gradient(var(--c-sky) 0 6deg, var(--c-sky-2) 6deg 12deg)"
     />
-    <svg viewBox="0 0 600 564" class="scene__art" aria-hidden="true">
+    <svg viewBox="0 0 600 564" class="scene__art only-litoral" aria-hidden="true">
       <g class="drift"><use href="#cloud" x="10" y="64" width="140" height="70" style="color: var(--c-white)" /></g>
       <g class="drift" style="animation-delay: -6s">
         <use href="#cloud" x="440" y="26" width="120" height="60" style="color: var(--c-white)" />
@@ -18,6 +18,10 @@
         <use href="#bird" x="150" y="204" width="30" height="13" style="color: var(--c-ink)" />
       </g>
     </svg>
+    <!-- Sertão: sol de raios em ponta -->
+    <svg viewBox="0 0 200 200" class="scene__sun3 only-sertao" aria-hidden="true">
+      <use href="#sun3" width="200" height="200" style="color: var(--c-water)" />
+    </svg>
   </div>
 </template>
 
@@ -27,5 +31,6 @@
   position: absolute; left: 50%; top: 53%; width: 2600px; height: 2600px;
   border-radius: 50%; pointer-events: none;
 }
+.scene__sun3 { position: absolute; left: 6%; top: 0; width: 88%; z-index: 1; }
 .scene__art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 </style>

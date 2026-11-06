@@ -3,6 +3,8 @@ import locale from '../locales/pt-br'
 </script>
 
 <template>
+  <div>
+  <div class="only-litoral">
   <!-- Mar: três camadas de onda animadas + barco -->
   <svg class="sway1 sea sea--1" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 26 C120 4 240 4 360 26 S600 48 720 26 S960 4 1080 26 S1320 48 1440 26 V150 H0Z" fill="var(--c-water)" />
@@ -27,9 +29,29 @@ import locale from '../locales/pt-br'
     </svg>
     <img class="hill__monument" src="/images/monumento-joao-pessoa.png" :alt="locale.monumentAlt" />
   </div>
+  </div>
+
+  <!-- Sertão: morros em camadas, marco em sépia e cacto ao lado -->
+  <div class="only-sertao">
+    <svg class="land" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <use href="#hills" width="1440" height="200" />
+    </svg>
+    <div class="hill hill--sertao">
+      <img class="hill__monument hill__monument--sepia" src="/images/monumento-joao-pessoa.png" :alt="locale.monumentAlt" />
+      <svg class="cactus" viewBox="0 0 100 220" aria-hidden="true"><use href="#cactus3" width="100" height="220" style="color: var(--c-leaf)" /></svg>
+    </div>
+  </div>
+  </div>
 </template>
 
 <style scoped>
+.land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(110px, 13vw, 190px); z-index: 3; }
+.hill--sertao { bottom: clamp(30px, 4vw, 70px); }
+.hill__monument--sepia {
+  left: 22%; bottom: 0; width: 70%;
+  filter: var(--monument-filter);
+}
+.cactus { position: absolute; left: 4%; bottom: -4%; width: 14%; z-index: 1; }
 .sea { position: absolute; left: -5%; width: 110%; bottom: 0; z-index: 3; }
 .sea--1 { height: 150px; }
 .sea--2 { height: 104px; }

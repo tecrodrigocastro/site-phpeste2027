@@ -20,7 +20,7 @@ defineProps<{ slot: SponsorSlot }>()
 <style scoped>
 .slot {
   display: flex; align-items: center; justify-content: center; min-height: 112px;
-  background: var(--c-white); border: 3px solid var(--c-ink); padding: 12px;
+  background: var(--c-white); border: var(--bw) solid var(--c-ink); padding: 12px; border-radius: var(--r-card);
 }
 .slot--placeholder {
   border: 3px dashed var(--c-dash); color: var(--c-muted-2); font-size: 13px; font-weight: 700;

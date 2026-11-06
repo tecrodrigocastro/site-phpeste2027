@@ -33,7 +33,8 @@ useHead({
         <h2 class="disp faq__title">
           {{ locale.titleBefore }} <span class="acc faq__accent">{{ locale.titleAccent }}</span>
         </h2>
-        <svg class="faq__palm" viewBox="-130 -110 260 440" aria-hidden="true"><use href="#palm" x="-130" y="-110" width="260" height="440" /></svg>
+        <svg class="faq__palm only-litoral" viewBox="-130 -110 260 440" aria-hidden="true"><use href="#palm" x="-130" y="-110" width="260" height="440" /></svg>
+        <svg class="faq__cactus only-sertao" viewBox="0 0 100 220" aria-hidden="true"><use href="#cactus3" width="100" height="220" /></svg>
       </div>
       <div class="faq__list">
         <FaqItem v-for="entry in entries" :key="entry.id" :entry="entry" />
@@ -51,8 +52,9 @@ useHead({
 .faq__title { margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
 .faq__accent { color: var(--c-primary); }
 .faq__palm { width: 130px; color: var(--c-ink); margin-top: 12px; }
+.faq__cactus { width: 96px; color: var(--c-leaf); margin-top: 12px; }
 .faq__list { flex: 2 1 min(420px, 100%); display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 860px) {
-  .faq__palm { display: none; }
+  .faq__palm, .faq__cactus { display: none; }
 }
 </style>

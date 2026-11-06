@@ -54,7 +54,7 @@ import locale from '../locales/pt-br'
 }
 .intro__eyebrow {
   display: inline-block; padding: 9px 16px; background: var(--c-white); color: var(--c-ink);
-  border: 3px solid var(--c-ink); box-shadow: 3px 3px 0 var(--c-ink);
+  border: var(--bw) solid var(--c-ink); box-shadow: calc(3px * var(--sh)) calc(3px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }
 .intro__title {
   margin: 0; font-size: clamp(50px, 7.4vw, 108px); line-height: 1.06; letter-spacing: -0.01em;
@@ -69,7 +69,7 @@ import locale from '../locales/pt-br'
 .intro__chips { display: flex; flex-wrap: wrap; gap: 14px; }
 .chip {
   display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px;
-  background: var(--c-white); border: 3px solid var(--c-ink); box-shadow: 4px 4px 0 var(--c-ink);
+  background: var(--c-white); border: var(--bw) solid var(--c-ink); box-shadow: calc(4px * var(--sh)) calc(4px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-card);
 }
 .chip__icon {
   display: inline-flex; align-items: center; justify-content: center;
@@ -80,7 +80,7 @@ import locale from '../locales/pt-br'
 .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-top: 4px; }
 .intro__cta {
   display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 30px;
-  background: var(--c-accent); color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 6px 6px 0 var(--c-ink);
+  background: var(--c-accent); color: var(--c-ink); border: var(--bw) solid var(--c-ink); box-shadow: calc(6px * var(--sh)) calc(6px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-btn);
   font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 .intro__link {

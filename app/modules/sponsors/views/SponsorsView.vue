@@ -45,7 +45,7 @@ const { slots } = useSponsors()
 .sponsors__accent { color: var(--c-primary); }
 .sponsors__cta {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px;
-  background: var(--c-white); color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink);
+  background: var(--c-white); color: var(--c-ink); border: var(--bw) solid var(--c-ink); box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-ink); border-radius: var(--r-btn);
   font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 .sponsors__grid {

@@ -8,14 +8,19 @@ import locale from '../locales/pt-br'
   <TileDivider />
   <section id="avise" class="notify">
     <div
-      class="burst notify__burst"
+      class="burst notify__burst only-litoral"
       style="background: repeating-conic-gradient(var(--c-primary) 0 6deg, var(--c-primary-2) 6deg 12deg)"
     />
-    <svg class="notify__sun" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
-    <svg class="sway1 notify__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="notify__sun only-litoral" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
+    <svg class="sway1 notify__wave only-litoral" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 24 C120 4 240 4 360 24 S600 44 720 24 S960 4 1080 24 S1320 44 1440 24 V80 H0Z" fill="var(--c-ink)" />
     </svg>
-    <svg class="bob notify__boat" viewBox="0 0 120 100" aria-hidden="true"><use href="#boat" width="120" height="100" /></svg>
+    <svg class="bob notify__boat only-litoral" viewBox="0 0 120 100" aria-hidden="true"><use href="#boat" width="120" height="100" /></svg>
+
+    <!-- Sertão: sol grande ao fundo, morros e cacto -->
+    <svg class="notify__sun3 only-sertao" viewBox="0 0 200 200" aria-hidden="true"><use href="#sun3" width="200" height="200" /></svg>
+    <svg class="notify__land only-sertao" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><use href="#hills" width="1440" height="200" /></svg>
+    <svg class="notify__cactus only-sertao" viewBox="0 0 100 220" aria-hidden="true"><use href="#cactus3" width="100" height="220" /></svg>
 
     <div class="wrap notify__content">
       <div class="notify__text">
@@ -37,6 +42,9 @@ import locale from '../locales/pt-br'
 .notify__sun { position: absolute; right: 6%; top: 40px; width: clamp(110px, 14vw, 190px); }
 .notify__wave { position: absolute; left: -5%; width: 110%; bottom: 0; height: 70px; }
 .notify__boat { position: absolute; left: 46%; bottom: 48px; width: 84px; }
+.notify__sun3 { position: absolute; right: -60px; top: -60px; width: clamp(260px, 34vw, 460px); color: var(--c-water-2); opacity: 0.55; }
+.notify__land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(70px, 9vw, 130px); }
+.notify__cactus { position: absolute; left: 3%; bottom: 0; width: 70px; color: var(--c-ink); opacity: 0.7; }
 .notify__content {
   position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px;
   padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(110px, 12vw, 160px);

@@ -15,7 +15,7 @@ defineProps<{ entry: FaqEntry }>()
 </template>
 
 <style scoped>
-.faq-item { padding: 4px 24px; background: var(--c-white); border: 3px solid var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink); }
+.faq-item { padding: 4px 24px; background: var(--c-white); border: var(--bw) solid var(--c-ink); box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-ink);  border-radius: var(--r-card); }
 .faq-item__summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px;
   font-family: var(--font-display); font-size: 20px; cursor: pointer; list-style: none;

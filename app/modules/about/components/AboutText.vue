@@ -46,7 +46,7 @@ const links = useAboutLinks()
 .about-text__actions { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
 .about-btn {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 24px;
-  border: 3px solid var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink); font-weight: 700; font-size: 14px;
+  border: var(--bw) solid var(--c-ink); box-shadow: calc(5px * var(--sh)) calc(5px * var(--sh)) 0 var(--c-ink); font-weight: 700; font-size: 14px; border-radius: var(--r-btn);
   letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 .about-btn--primary { background: var(--c-primary); color: var(--c-white); }

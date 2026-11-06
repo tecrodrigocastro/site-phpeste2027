@@ -29,9 +29,9 @@ defineProps<{ speaker: Speaker }>()
 .card-lift:hover { transform: translate(-3px, -3px); }
 .speaker {
   display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 16px;
-  background: var(--c-white); color: var(--c-ink); border: 3px solid var(--c-white); box-shadow: 6px 6px 0 var(--c-accent);
+  background: var(--c-white); color: var(--c-ink); border: var(--bw) solid var(--c-white); box-shadow: calc(6px * var(--sh)) calc(6px * var(--sh)) 0 var(--c-accent); border-radius: var(--r-card);
 }
-.speaker__photo { position: relative; aspect-ratio: 1 / 1; border: 3px solid var(--c-ink); overflow: hidden; }
+.speaker__photo { position: relative; aspect-ratio: 1 / 1; border-radius: var(--r-card); border: var(--bw) solid var(--c-ink); overflow: hidden; }
 .speaker__photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .speaker__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px; }
 .speaker__info { min-width: 0; }
