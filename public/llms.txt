@@ -1,0 +1,21 @@
+# PHPeste 2027
+
+> O PHPeste 2027 é o encontro da comunidade PHP do Nordeste, em João Pessoa (Paraíba), nos dias 8 e 9 de outubro de 2027. A edição é organizada pela PHP-PB.
+
+## Fatos
+
+- Evento: PHPeste 2027, encontro presencial da comunidade PHP do Nordeste.
+- Datas: 8 e 9 de outubro de 2027.
+- Cidade: João Pessoa, Paraíba, Brasil. O local exato ainda será divulgado.
+- Organização: PHP-PB, comunidade de pessoas desenvolvedoras PHP da Paraíba (https://php-pb.net), com o apoio das comunidades PHP do Nordeste.
+- Histórico: o primeiro PHPeste aconteceu em João Pessoa, em 2015. Em 2027 o evento volta à cidade depois de 11 anos.
+- Ingressos: a venda ainda não abriu. Há uma lista de interesse na página para ser avisado.
+- Chamada de trabalhos (palestras e workshops): será aberta em breve.
+- Patrocínio: empresas podem apoiar o evento pelo botão "Quero patrocinar" da página.
+- Idioma do site: português do Brasil.
+
+## Páginas
+
+- [Página principal](https://phpeste.php-pb.net/): sobre o evento, palestrantes, programação, local, comunidades parceiras, patrocínio, perguntas frequentes e lista de interesse.
+- [PHP-PB](https://php-pb.net): comunidade organizadora.
+- [PHPeste (site geral)](https://phpeste.dev): sobre o PHPeste.

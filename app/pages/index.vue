@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSiteSeo } from '@/application/shared/composables/useSiteSeo'
 import HeroView from '@/modules/hero/views/HeroView.vue'
 import AboutView from '@/modules/about/views/AboutView.vue'
 import SpeakersView from '@/modules/speakers/views/SpeakersView.vue'
@@ -9,6 +10,8 @@ import SponsorsView from '@/modules/sponsors/views/SponsorsView.vue'
 import FaqView from '@/modules/faq/views/FaqView.vue'
 import NotifyView from '@/modules/notify/views/NotifyView.vue'
 import FooterView from '@/modules/footer/views/FooterView.vue'
+
+useSiteSeo()
 </script>
 
 <template>

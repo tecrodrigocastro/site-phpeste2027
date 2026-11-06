@@ -31,7 +31,9 @@ export default defineNuxtConfig({
   // Laravel packages/* module directly, only HTTP. See .claude/rules/architecture.md.
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api/v1'
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api/v1',
+      // URL pública do site (canonical, Open Graph, JSON-LD). Defina NUXT_PUBLIC_SITE_URL no build.
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://phpeste.php-pb.net',
     }
   }
 })
