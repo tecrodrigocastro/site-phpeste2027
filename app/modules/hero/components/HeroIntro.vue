@@ -10,7 +10,7 @@ import locale from '../locales/pt-br'
     </div>
 
     <h1 class="disp intro__title">
-      {{ locale.titleBefore }} <span class="acc intro__accent">{{ locale.titleAccent }}</span>
+      {{ locale.titleBefore }} <span class="acc intro__accent">{{ locale.titleAccent }}</span> {{ locale.titleAfter }}
     </h1>
 
     <p class="intro__text">{{ locale.description }}</p>

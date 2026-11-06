@@ -6,7 +6,7 @@ describe('HeroView', () => {
   it('renders the headline, info chips, CTAs and the tile divider', async () => {
     const wrapper = await mountSuspended(HeroView)
     const h1 = wrapper.get('h1')
-    expect(h1.text()).toContain('Tecnologia também tem')
+    expect(h1.text()).toContain('de tecnologia')
     expect(h1.get('.acc').text()).toBe('mar')
     expect(wrapper.text()).toContain('PHP-PB apresenta')
     expect(wrapper.text()).toContain('08 e 09 de outubro')
