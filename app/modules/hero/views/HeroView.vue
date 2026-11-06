@@ -29,4 +29,11 @@ import TileDivider from '../components/TileDivider.vue'
   display: flex; flex-wrap: wrap; align-items: center; gap: clamp(8px, 2vw, 32px);
   padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(96px, 10vw, 130px);
 }
+
+/* Em telas largas o título atinge o teto de 108px e a largura mínima do texto
+   passava a não caber ao lado do sol, quebrando a linha. Desktop nunca quebra:
+   o sol (min-width: 0) encolhe e fica sempre ao lado. */
+@media (min-width: 861px) {
+  .hero-section__grid { flex-wrap: nowrap; }
+}
 </style>
