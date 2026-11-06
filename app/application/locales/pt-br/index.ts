@@ -4,6 +4,7 @@ import about from '../../../modules/about/locales/pt-br'
 import speakers from '../../../modules/speakers/locales/pt-br'
 import schedule from '../../../modules/schedule/locales/pt-br'
 import venue from '../../../modules/venue/locales/pt-br'
+import communities from '../../../modules/communities/locales/pt-br'
 
 // Every module's locale is registered here — see docs/ARCHITECTURE.md,
 // "Registro obrigatório". Add one import + one key per new module.
@@ -14,4 +15,5 @@ export default {
   speakers,
   schedule,
   venue,
+  communities,
 }
