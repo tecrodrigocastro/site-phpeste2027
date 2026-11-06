@@ -7,7 +7,7 @@ test.describe('hero', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Tecnologia também tem')
     await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Conheça o evento' })).toBeVisible()
-    await expect(page.getByRole('img', { name: /marco arquitetônico/ })).toBeVisible()
+    await expect(page.locator('#topo').getByRole('img', { name: /marco arquitetônico/ })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeHidden()
   })
 

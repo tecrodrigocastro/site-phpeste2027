@@ -87,3 +87,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .burst, .drift, .bob, .sway1, .sway2, .sway3, .fly { animation: none !important; }
 }
+
+/* Card "adesivo": borda navy + sombra dura. */
+.hard {
+  border: 3px solid #0b2d52;
+  box-shadow: 6px 6px 0 #0b2d52;
+}
