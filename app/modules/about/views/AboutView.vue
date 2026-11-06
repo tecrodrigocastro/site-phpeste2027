@@ -22,8 +22,8 @@ import AboutPostcards from '../components/AboutPostcards.vue'
 .about { position: relative; padding: 0 0 clamp(64px, 8vw, 120px); overflow: hidden; }
 .about__grid { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 6vw, 80px); }
 .about__agave { position: absolute; bottom: 20px; }
-.about__agave--front { right: -20px; width: 170px; color: #0b2d52; }
-.about__agave--back { right: 92px; width: 110px; color: #1e8edb; }
+.about__agave--front { right: -20px; width: 170px; color: var(--c-ink); }
+.about__agave--back { right: 92px; width: 110px; color: var(--c-water); }
 @media (max-width: 860px) {
   .about__agave { display: none; }
 }

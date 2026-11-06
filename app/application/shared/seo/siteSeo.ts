@@ -8,7 +8,7 @@ export const SITE = {
   imageAlt: 'PHPeste 2027, encontro da comunidade PHP do Nordeste em João Pessoa',
   imagePath: '/images/og-phpeste-2027.png',
   locale: 'pt_BR',
-  themeColor: '#0E78C4',
+  themeColor: 'var(--c-primary)',
   startDate: '2027-10-08',
   endDate: '2027-10-09',
   city: 'João Pessoa',

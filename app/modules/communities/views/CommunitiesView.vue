@@ -17,7 +17,7 @@ const rotations = [-1.5, 1, -1, 1.5, -1, 1.5, -1.5, 1, -1, 1.5, -1.5, 1, -1, 1.5
       <p class="communities__text">{{ locale.description }}</p>
       <div class="communities__board">
         <svg class="communities__rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 8 C250 52 750 52 1000 8" fill="none" stroke="#0B2D52" stroke-width="3" vector-effect="non-scaling-stroke" />
+          <path d="M0 8 C250 52 750 52 1000 8" fill="none" stroke="var(--c-ink)" stroke-width="3" vector-effect="non-scaling-stroke" />
         </svg>
         <ul class="communities__grid">
           <CommunityCard
@@ -36,8 +36,8 @@ const rotations = [-1.5, 1, -1, 1.5, -1, 1.5, -1.5, 1, -1, 1.5, -1.5, 1, -1, 1.5
 .communities { position: relative; padding: 0 0 clamp(64px, 8vw, 112px); }
 .communities__content { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .communities__title { margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.05; }
-.communities__accent { color: #0e78c4; }
-.communities__text { margin: 0; max-width: 34em; color: #3d4f66; }
+.communities__accent { color: var(--c-primary); }
+.communities__text { margin: 0; max-width: 34em; color: var(--c-muted); }
 .communities__board { position: relative; width: 100%; padding-top: 34px; }
 .communities__rope { position: absolute; left: 0; top: 0; width: 100%; height: 60px; }
 .communities__grid {

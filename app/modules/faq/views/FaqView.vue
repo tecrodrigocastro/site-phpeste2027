@@ -47,10 +47,10 @@ useHead({
 .faq__grid { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 72px); }
 .faq__intro { flex: 1 1 min(300px, 100%); max-width: 420px; display: flex; flex-direction: column; gap: 18px; }
 .faq__intro p { margin: 0; }
-.faq__eyebrow { color: #0e78c4; }
+.faq__eyebrow { color: var(--c-primary); }
 .faq__title { margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
-.faq__accent { color: #0e78c4; }
-.faq__palm { width: 130px; color: #0b2d52; margin-top: 12px; }
+.faq__accent { color: var(--c-primary); }
+.faq__palm { width: 130px; color: var(--c-ink); margin-top: 12px; }
 .faq__list { flex: 2 1 min(420px, 100%); display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 860px) {
   .faq__palm { display: none; }

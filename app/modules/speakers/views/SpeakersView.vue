@@ -58,18 +58,18 @@ const { speakers } = useSpeakers()
 </template>
 
 <style scoped>
-.speakers { position: relative; background: #0b2d52; color: #fff; overflow: hidden; }
+.speakers { position: relative; background: var(--c-ink); color: var(--c-white); overflow: hidden; }
 .speakers__burst {
   position: absolute; right: -420px; top: -420px; width: 1000px; height: 1000px; border-radius: 50%;
-  background: repeating-conic-gradient(#0b2d52 0 6deg, #103a66 6deg 12deg);
+  background: repeating-conic-gradient(var(--c-ink) 0 6deg, var(--c-ink-2) 6deg 12deg);
 }
 .speakers__sun { position: absolute; right: 30px; top: 30px; width: 150px; }
 .speakers__town {
-  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 168px; color: #1e8edb; opacity: 0.7;
+  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 168px; color: var(--c-water); opacity: 0.7;
 }
 .speakers__agave { position: absolute; bottom: 0; }
-.speakers__agave--front { left: -10px; width: 170px; color: #f5b826; }
-.speakers__agave--back { left: 100px; width: 110px; color: #1e8edb; }
+.speakers__agave--front { left: -10px; width: 170px; color: var(--c-accent); }
+.speakers__agave--back { left: 100px; width: 110px; color: var(--c-water); }
 .speakers__content {
   display: flex; flex-direction: column; gap: 44px;
   padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(130px, 15vw, 200px);
@@ -77,20 +77,20 @@ const { speakers } = useSpeakers()
 .speakers__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .speakers__intro { flex: 1 1 min(360px, 100%); display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
 .speakers__intro p { margin: 0; }
-.speakers__eyebrow { color: #8dd0f3; }
+.speakers__eyebrow { color: var(--c-sky); }
 .speakers__title { margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: 1; }
-.speakers__accent { color: #8dd0f3; }
-.speakers__text { color: #cfe6f7; }
+.speakers__accent { color: var(--c-sky); }
+.speakers__text { color: var(--c-sky-4); }
 .speakers__nav { display: flex; gap: 12px; }
 .speakers__arrow {
   display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px;
-  border: 3px solid #fff; background: transparent; color: #fff; cursor: default;
+  border: 3px solid var(--c-white); background: transparent; color: var(--c-white); cursor: default;
 }
-.speakers__arrow--next { background: #f5b826; color: #0b2d52; }
+.speakers__arrow--next { background: var(--c-accent); color: var(--c-ink); }
 .speakers__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 26px; }
 .speakers__cta {
   display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px;
-  background: #f5b826; color: #0b2d52; border: 3px solid #fff; box-shadow: 5px 5px 0 #fff;
+  background: var(--c-accent); color: var(--c-ink); border: 3px solid var(--c-white); box-shadow: 5px 5px 0 var(--c-white);
   font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 @media (max-width: 860px) {

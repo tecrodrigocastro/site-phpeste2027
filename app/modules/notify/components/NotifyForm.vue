@@ -39,19 +39,19 @@ const { email, errorMessage, isSubmitting, isSuccess, submit } = useNotify()
 .notify-form__label { font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
 .notify-form__row { display: flex; flex-wrap: wrap; gap: 14px; }
 .notify-form__input {
-  flex: 1 1 220px; min-height: 58px; padding: 0 20px; border: 3px solid #0b2d52; background: #fff;
-  color: #0b2d52; font-family: 'Inter', sans-serif; font-size: 16px; box-sizing: border-box;
+  flex: 1 1 220px; min-height: 58px; padding: 0 20px; border: 3px solid var(--c-ink); background: var(--c-white);
+  color: var(--c-ink); font-family: var(--font-body); font-size: 16px; box-sizing: border-box;
 }
-.notify-form__input[aria-invalid='true'] { border-color: #f5b826; }
+.notify-form__input[aria-invalid='true'] { border-color: var(--c-accent); }
 .notify-form__submit {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 28px;
-  border: 3px solid #0b2d52; background: #f5b826; color: #0b2d52; box-shadow: 5px 5px 0 #0b2d52;
-  font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
+  border: 3px solid var(--c-ink); background: var(--c-accent); color: var(--c-ink); box-shadow: 5px 5px 0 var(--c-ink);
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
   text-transform: uppercase; cursor: pointer;
 }
 .notify-form__submit:disabled { opacity: 0.7; cursor: progress; }
 .notify-form__feedback {
-  margin: 0; padding: 10px 14px; background: #fff; color: #0b2d52; border: 3px solid #0b2d52; font-weight: 600;
+  margin: 0; padding: 10px 14px; background: var(--c-white); color: var(--c-ink); border: 3px solid var(--c-ink); font-weight: 600;
 }
-.notify-form__feedback--error { background: #f5b826; }
+.notify-form__feedback--error { background: var(--c-accent); }
 </style>

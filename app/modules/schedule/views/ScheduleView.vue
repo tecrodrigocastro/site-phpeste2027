@@ -28,16 +28,16 @@ const { steps } = useScheduleSteps()
 </template>
 
 <style scoped>
-.schedule { position: relative; background: #e8f4fc; padding: clamp(56px, 7vw, 104px) 0; overflow: hidden; }
+.schedule { position: relative; background: var(--c-tint); padding: clamp(56px, 7vw, 104px) 0; overflow: hidden; }
 .schedule__cactus { position: absolute; bottom: 0; }
-.schedule__cactus--front { right: 30px; width: 80px; color: #0b2d52; }
-.schedule__cactus--back { right: 120px; width: 48px; color: #1e8edb; }
+.schedule__cactus--front { right: 30px; width: 80px; color: var(--c-ink); }
+.schedule__cactus--back { right: 120px; width: 48px; color: var(--c-water); }
 .schedule__content { display: flex; flex-direction: column; gap: 56px; }
 .schedule__intro { display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
 .schedule__intro p { margin: 0; }
-.schedule__eyebrow { color: #0e78c4; }
+.schedule__eyebrow { color: var(--c-primary); }
 .schedule__title { margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: 1; }
-.schedule__accent { color: #0e78c4; }
+.schedule__accent { color: var(--c-primary); }
 .schedule__steps {
   list-style: none; margin: 0; padding: 0; display: grid; gap: 30px;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));

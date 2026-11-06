@@ -3,18 +3,35 @@
 
 /* Tokens e utilitários do design "Amanhecer em João Pessoa" (PHPeste 2027). */
 :root {
-  --phpeste-navy: #0b2d52;
-  --phpeste-blue: #0e78c4;
-  --phpeste-sky: #8dd0f3;
-  --phpeste-yellow: #f5b826;
-  --phpeste-sand: #f9f6ee;
+  /* Tema "Litoral" (padrão). Cada tema redefine estas variáveis; os componentes só usam var(--…). */
+  --c-ink: #0b2d52;        /* texto, bordas, sombras duras, fundos escuros */
+  --c-ink-2: #103a66;
+  --c-ink-3: #0b3a6b;
+  --c-primary: #0e78c4;    /* destaque principal, links, fundo do CTA */
+  --c-primary-2: #1383d3;
+  --c-primary-d: #0b5a94;
+  --c-sky: #8dd0f3;        /* fundo do hero, detalhes claros */
+  --c-sky-2: #a9ddf8;
+  --c-sky-3: #cfeafb;
+  --c-sky-4: #cfe6f7;
+  --c-accent: #f5b826;     /* amarelo de destaque, botões */
+  --c-water: #1e8edb;
+  --c-water-2: #0f5fa8;
+  --c-tint: #e8f4fc;       /* fundo de seção clara */
+  --c-bg: #f9f6ee;         /* fundo da página */
+  --c-white: #ffffff;
+  --c-muted: #3d4f66;      /* texto secundário */
+  --c-muted-2: #4a5b70;
+  --c-dash: #7c95af;       /* borda tracejada de espaços reservados */
+  --font-display: 'Caprasimo', 'Cooper Black', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
 body {
   margin: 0;
-  background: var(--phpeste-sand);
-  color: var(--phpeste-navy);
-  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.6;
   overflow-x: hidden;
@@ -30,12 +47,12 @@ body {
 }
 
 .disp {
-  font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
 }
 
 .eyebrow {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.22em;
@@ -43,7 +60,7 @@ body {
 }
 
 .acc {
-  text-decoration: underline wavy #f5b826 3px;
+  text-decoration: underline wavy var(--c-accent) 3px;
   text-underline-offset: 0.16em;
   text-decoration-skip-ink: none;
 }
@@ -90,6 +107,6 @@ body {
 
 /* Card "adesivo": borda navy + sombra dura. */
 .hard {
-  border: 3px solid #0b2d52;
-  box-shadow: 6px 6px 0 #0b2d52;
+  border: 3px solid var(--c-ink);
+  box-shadow: 6px 6px 0 var(--c-ink);
 }

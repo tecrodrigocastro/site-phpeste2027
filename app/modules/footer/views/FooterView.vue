@@ -8,7 +8,7 @@ const { navLinks, socials, communityUrl } = useFooter()
 
 <template>
   <footer id="contato" class="site-footer">
-    <svg class="footer__waves" viewBox="0 0 100 40" fill="none" stroke="#1E8EDB" stroke-width="3" aria-hidden="true">
+    <svg class="footer__waves" viewBox="0 0 100 40" fill="none" stroke="var(--c-water)" stroke-width="3" aria-hidden="true">
       <path d="M0 8 Q12 0 25 8 T50 8 T75 8 T100 8" />
       <path d="M0 20 Q12 12 25 20 T50 20 T75 20 T100 20" />
       <path d="M0 32 Q12 24 25 32 T50 32 T75 32 T100 32" />
@@ -46,21 +46,21 @@ const { navLinks, socials, communityUrl } = useFooter()
 </template>
 
 <style scoped>
-.site-footer { position: relative; background: #0b2d52; color: #fff; overflow: hidden; }
+.site-footer { position: relative; background: var(--c-ink); color: var(--c-white); overflow: hidden; }
 .footer__waves { position: absolute; right: 28px; bottom: 70px; width: 100px; }
 .footer__grid { position: relative; display: flex; flex-wrap: wrap; gap: 40px 64px; padding-top: 64px; padding-bottom: 48px; }
 .footer__brand { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 18px; }
-.footer__brand p { margin: 0; color: #8dd0f3; }
-.footer__badge { align-self: flex-start; padding: 10px 14px; background: #fff; border: 3px solid #f5b826; box-shadow: 4px 4px 0 #f5b826; }
+.footer__brand p { margin: 0; color: var(--c-sky); }
+.footer__badge { align-self: flex-start; padding: 10px 14px; background: var(--c-white); border: 3px solid var(--c-accent); box-shadow: 4px 4px 0 var(--c-accent); }
 .footer__badge img { display: block; height: auto; }
 .footer__socials { display: flex; gap: 12px; }
 .footer__social {
   display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
-  border: 3px solid #8dd0f3; color: #fff;
+  border: 3px solid var(--c-sky); color: var(--c-white);
 }
 .footer__col { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
-.footer__col h3 { margin: 0 0 6px; font-family: 'Caprasimo', serif; font-size: 20px; color: #f5b826; font-weight: 400; }
-.footer__col a, .footer__col span { color: #fff; text-decoration: none; }
-.footer__bottom { position: relative; width: 100%; border-top: 1px solid rgba(141, 208, 243, 0.3); padding: 20px 0; }
-.footer__bottom p { margin: 0; font-size: 14px; color: #8dd0f3; }
+.footer__col h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 20px; color: var(--c-accent); font-weight: 400; }
+.footer__col a, .footer__col span { color: var(--c-white); text-decoration: none; }
+.footer__bottom { position: relative; width: 100%; border-top: 1px solid color-mix(in srgb, var(--c-sky) 30%, transparent); padding: 20px 0; }
+.footer__bottom p { margin: 0; font-size: 14px; color: var(--c-sky); }
 </style>

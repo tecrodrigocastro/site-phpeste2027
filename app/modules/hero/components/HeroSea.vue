@@ -5,25 +5,25 @@ import locale from '../locales/pt-br'
 <template>
   <!-- Mar: três camadas de onda animadas + barco -->
   <svg class="sway1 sea sea--1" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 26 C120 4 240 4 360 26 S600 48 720 26 S960 4 1080 26 S1320 48 1440 26 V150 H0Z" fill="#1E8EDB" />
-    <path d="M0 26 C120 4 240 4 360 26 S600 48 720 26 S960 4 1080 26 S1320 48 1440 26" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+    <path d="M0 26 C120 4 240 4 360 26 S600 48 720 26 S960 4 1080 26 S1320 48 1440 26 V150 H0Z" fill="var(--c-water)" />
+    <path d="M0 26 C120 4 240 4 360 26 S600 48 720 26 S960 4 1080 26 S1320 48 1440 26" fill="none" stroke="var(--c-white)" stroke-width="4" stroke-linecap="round" />
   </svg>
   <svg class="bob boat" viewBox="0 0 120 100" aria-hidden="true"><use href="#boat" width="120" height="100" /></svg>
   <svg class="sway2 sea sea--2" viewBox="0 0 1440 112" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 24 C120 44 240 44 360 24 S600 4 720 24 S960 44 1080 24 S1320 4 1440 24 V112 H0Z" fill="#0E78C4" />
-    <path d="M60 40q24 -9 48 0t48 0M520 36q24 -9 48 0t48 0M1000 40q24 -9 48 0t48 0" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" />
+    <path d="M0 24 C120 44 240 44 360 24 S600 4 720 24 S960 44 1080 24 S1320 4 1440 24 V112 H0Z" fill="var(--c-primary)" />
+    <path d="M60 40q24 -9 48 0t48 0M520 36q24 -9 48 0t48 0M1000 40q24 -9 48 0t48 0" fill="none" stroke="var(--c-white)" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" />
   </svg>
   <svg class="sway3 sea sea--3" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 20 C120 2 240 2 360 20 S600 38 720 20 S960 2 1080 20 S1320 38 1440 20 V70 H0Z" fill="#0B2D52" />
+    <path d="M0 20 C120 2 240 2 360 20 S600 38 720 20 S960 2 1080 20 S1320 38 1440 20 V70 H0Z" fill="var(--c-ink)" />
   </svg>
 
   <!-- Morro com palmeiras e o marco de João Pessoa -->
   <div class="hill">
     <svg viewBox="0 0 500 360" class="hill__art" aria-hidden="true">
-      <use href="#palm" x="392" y="96" width="100" height="170" style="color: #0b2d52" />
-      <use href="#palm" x="344" y="150" width="62" height="105" style="color: #0f5fa8" />
-      <path d="M0 360 C20 300 90 262 190 254 C300 246 420 256 500 276 V360Z" fill="#0B2D52" />
-      <path d="M60 320q18 -8 36 0t36 0M300 326q18 -8 36 0t36 0" fill="none" stroke="#8DD0F3" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
+      <use href="#palm" x="392" y="96" width="100" height="170" style="color: var(--c-ink)" />
+      <use href="#palm" x="344" y="150" width="62" height="105" style="color: var(--c-water-2)" />
+      <path d="M0 360 C20 300 90 262 190 254 C300 246 420 256 500 276 V360Z" fill="var(--c-ink)" />
+      <path d="M60 320q18 -8 36 0t36 0M300 326q18 -8 36 0t36 0" fill="none" stroke="var(--c-sky)" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
     </svg>
     <img class="hill__monument" src="/images/monumento-joao-pessoa.png" :alt="locale.monumentAlt" />
   </div>
