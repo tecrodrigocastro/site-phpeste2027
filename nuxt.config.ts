@@ -19,6 +19,11 @@ export default defineNuxtConfig({
       title: 'PHPeste 2027 — João Pessoa',
     },
   },
+  // `nuxt generate`: só prerenderiza as rotas listadas. O login (template) linka
+  // para /register, que não existe, e derrubava o build com 404.
+  nitro: {
+    prerender: { crawlLinks: false, routes: ['/', '/login'], failOnError: false },
+  },
   vite: {
     plugins: [tailwindcss()]
   },
