@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CultureHint from '@/application/shared/components/CultureHint.vue'
 import locale from '../locales/pt-br'
 </script>
 
@@ -29,6 +30,7 @@ import locale from '../locales/pt-br'
             <path d="M0 266 C90 250 180 268 300 248 V300 H0Z" fill="var(--c-ink)" />
           </svg>
           <img class="postcard__monument" src="/images/monumento-joao-pessoa.png" alt="" />
+          <CultureHint item="farol" class="postcard__hit" />
         </div>
       </div>
 
@@ -57,6 +59,7 @@ import locale from '../locales/pt-br'
 .postcard__photo--monument { position: relative; aspect-ratio: 1 / 1; background: var(--c-sky); }
 .postcard__photo--monument svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .postcard__photo--monument img { position: absolute; left: 8%; top: 16%; width: 84%; height: auto; }
+.postcard__photo--monument .postcard__hit { position: absolute; left: 8%; top: 16%; width: 84%; aspect-ratio: 900 / 745; --hint-x: 74%; --hint-y: 22%; }
 .postcard__caption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: calc(20px * var(--disp-scale)); }
 .postcard__monument { filter: var(--monument-filter, none); }
 .stamp { position: absolute; right: 2%; top: -2%; width: 26%; transform: rotate(14deg); }

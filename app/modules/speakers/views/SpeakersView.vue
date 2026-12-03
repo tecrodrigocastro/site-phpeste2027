@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, ChevronLeft, ChevronRight } from '@lucide/vue'
 import TileDivider from '@/application/shared/components/TileDivider.vue'
+import CultureHint from '@/application/shared/components/CultureHint.vue'
 import SpeakerCard from '../components/SpeakerCard.vue'
 import { useSpeakers } from '../composables/useSpeakers'
 import locale from '../locales/pt-br'
@@ -19,6 +20,7 @@ const { speakers } = useSpeakers()
     <svg class="speakers__town" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <use href="#church" width="1200" height="140" />
     </svg>
+    <CultureHint item="centroHistorico" class="speakers__town-hit" />
     <svg class="speakers__agave speakers__agave--front" viewBox="-80 -130 160 130" aria-hidden="true">
       <g fill="currentColor"><use href="#agave" x="-80" y="-130" width="160" height="130" /></g>
     </svg>
@@ -71,6 +73,8 @@ const { speakers } = useSpeakers()
 .speakers__town {
   position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 168px; color: var(--c-water); opacity: 0.7;
 }
+/* z-index acima do conteúdo; a altura fica dentro do padding-bottom dele, então não cobre botões. */
+.speakers__town-hit { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: clamp(100px, 12vw, 150px); --hint-x: 52%; --hint-y: 18%; }
 .speakers__agave { position: absolute; bottom: 0; }
 .speakers__agave--front { left: -10px; width: 170px; color: var(--c-accent); }
 .speakers__agave--back { left: 100px; width: 110px; color: var(--c-water); }

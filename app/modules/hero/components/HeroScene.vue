@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import CultureHint from '@/application/shared/components/CultureHint.vue'
+</script>
+
 <template>
   <!-- Sol com raios giratórios, nuvens e gaivotas -->
   <div class="scene">
@@ -22,6 +26,9 @@
     <svg viewBox="0 0 200 200" class="scene__sun3 only-sertao" aria-hidden="true">
       <use href="#sun3" width="200" height="200" style="color: var(--c-water)" />
     </svg>
+    <!-- Dica cultural: o sol cobre o disco (Litoral) ou o sol com raios (Sertão) -->
+    <CultureHint item="sol" class="scene__hit scene__hit--litoral only-litoral" />
+    <CultureHint item="sol" class="scene__hit scene__hit--sertao only-sertao" />
   </div>
 </template>
 
@@ -31,6 +38,10 @@
   position: absolute; left: 50%; top: 53%; width: 2600px; height: 2600px;
   border-radius: 50%; pointer-events: none;
 }
+.scene__hit { position: absolute; z-index: 2; aspect-ratio: 1; border-radius: 50%; }
+/* Disco do sol: círculo r=190 centrado em (300,300) no viewBox 600x564 */
+.scene__hit--litoral { left: 18.33%; top: 19.5%; width: 63.33%; --hint-x: 85%; --hint-y: 15%; }
+.scene__hit--sertao { left: 6%; top: 0; width: 88%; --hint-x: 76%; --hint-y: 24%; }
 .scene__sun3 { position: absolute; left: 6%; top: 0; width: 88%; z-index: 1; }
 .scene__art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 </style>

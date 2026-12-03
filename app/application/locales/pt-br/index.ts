@@ -9,6 +9,7 @@ import communities from '../../../modules/communities/locales/pt-br'
 import sponsors from '../../../modules/sponsors/locales/pt-br'
 import faq from '../../../modules/faq/locales/pt-br'
 import notify from '../../../modules/notify/locales/pt-br'
+import culture from '../../../modules/culture/locales/pt-br'
 import footer from '../../../modules/footer/locales/pt-br'
 
 // Every module's locale is registered here — see docs/ARCHITECTURE.md,
@@ -26,4 +27,5 @@ export default {
   faq,
   notify,
   footer,
+  culture,
 }
