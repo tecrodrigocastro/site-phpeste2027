@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import CultureHint from './CultureHint.vue'
+
+// `hint` liga a dica cultural (azulejo / renda) na faixa. Só uma instância por
+// página precisa dela; as demais são apenas divisórias.
+defineProps<{ hint?: boolean }>()
+</script>
+
 <template>
   <!-- Faixa de azulejo (Litoral) / zigue-zague de renda (Sertão) -->
   <div class="tile-divider">
@@ -5,10 +13,16 @@
       <rect width="100%" height="36" fill="url(#tile)" />
     </svg>
     <div class="zig only-sertao" aria-hidden="true" />
+    <template v-if="hint">
+      <CultureHint item="azulejo" follow-pointer class="tile-divider__hit only-litoral" />
+      <CultureHint item="renda" follow-pointer class="tile-divider__hit only-sertao" />
+    </template>
   </div>
 </template>
 
 <style scoped>
+.tile-divider { position: relative; }
+.tile-divider__hit { position: absolute; inset: 0; }
 .tile {
   display: block; box-sizing: content-box; height: 36px;
   border-top: var(--bw) solid var(--c-ink); border-bottom: var(--bw) solid var(--c-ink);

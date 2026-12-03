@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CultureHint from '@/application/shared/components/CultureHint.vue'
 import locale from '../locales/pt-br'
 </script>
 
@@ -28,6 +29,7 @@ import locale from '../locales/pt-br'
       <path d="M60 320q18 -8 36 0t36 0M300 326q18 -8 36 0t36 0" fill="none" stroke="var(--c-sky)" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
     </svg>
     <img class="hill__monument" src="/images/monumento-joao-pessoa.png" :alt="locale.monumentAlt" />
+    <CultureHint item="farol" class="hill__hit" />
   </div>
   </div>
 
@@ -39,6 +41,8 @@ import locale from '../locales/pt-br'
     <div class="hill hill--sertao">
       <img class="hill__monument hill__monument--sepia" src="/images/monumento-joao-pessoa.png" :alt="locale.monumentAlt" />
       <svg class="cactus" viewBox="0 0 100 220" aria-hidden="true"><use href="#cactus3" width="100" height="220" style="color: var(--c-leaf)" /></svg>
+      <CultureHint item="farol" class="hill__hit hill__hit--sepia" />
+      <CultureHint item="mandacaru" class="cactus-hit" />
     </div>
   </div>
   </div>
@@ -63,4 +67,8 @@ import locale from '../locales/pt-br'
 }
 .hill__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hill__monument { position: absolute; left: 10%; bottom: 28%; width: 64%; height: auto; }
+/* Área da dica cultural: mesma caixa do marco (PNG 900x745) e do cacto (viewBox 100x220) */
+.hill__hit { position: absolute; left: 10%; bottom: 28%; width: 64%; aspect-ratio: 900 / 745; z-index: 2; }
+.hill__hit.hill__hit--sepia { bottom: -3%; }
+.cactus-hit { position: absolute; left: -6%; bottom: -4%; width: 14%; aspect-ratio: 100 / 220; z-index: 2; }
 </style>

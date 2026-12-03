@@ -17,7 +17,7 @@ import TileDivider from '@/application/shared/components/TileDivider.vue'
     <HeroSea />
   </section>
 
-  <TileDivider />
+  <TileDivider hint />
 </template>
 
 <style scoped>
