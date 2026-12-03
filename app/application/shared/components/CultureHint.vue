@@ -144,6 +144,8 @@ onBeforeUnmount(() => {
       @focus="onFocus"
       @blur="hide"
     />
+    <!-- Pista visual: o botão é invisível, este "?" mostra que há uma explicação. -->
+    <span class="culture-hint__badge" :class="{ 'culture-hint__badge--open': open }" aria-hidden="true">?</span>
     <Teleport to="body">
       <div
         v-if="open"
@@ -164,7 +166,30 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* O pai posiciona o "?" sobre a arte com --hint-x / --hint-y (% da área sensível). */
 .culture-hint { display: block; }
+.culture-hint__badge {
+  position: absolute; left: var(--hint-x, 100%); top: var(--hint-y, 0%); z-index: 1;
+  transform: translate(-50%, -50%); pointer-events: none;
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 800 14px/1 var(--font-body); color: var(--c-white); background: var(--c-ink);
+  border: 2px solid var(--c-white); box-shadow: 0 1px 4px color-mix(in srgb, var(--c-ink) 40%, transparent);
+  transition: transform 120ms ease-out, background-color 120ms, color 120ms;
+}
+.culture-hint:hover .culture-hint__badge,
+.culture-hint__btn:focus-visible + .culture-hint__badge { transform: translate(-50%, -50%) scale(1.18); }
+.culture-hint__badge--open { background: var(--c-accent); color: var(--c-ink); border-color: var(--c-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .culture-hint__badge:not(.culture-hint__badge--open)::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 50%;
+    border: 2px solid var(--c-ink); opacity: 0; animation: culture-pulse 3.2s ease-out infinite;
+  }
+}
+@keyframes culture-pulse {
+  0%, 55% { transform: scale(1); opacity: 0; }
+  60% { opacity: 0.45; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
 .culture-hint__btn {
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0;
   background: transparent; border: 0; border-radius: inherit; cursor: help;

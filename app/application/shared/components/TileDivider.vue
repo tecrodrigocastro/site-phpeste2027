@@ -22,7 +22,7 @@ defineProps<{ hint?: boolean }>()
 
 <style scoped>
 .tile-divider { position: relative; }
-.tile-divider__hit { position: absolute; inset: 0; }
+.tile-divider__hit { position: absolute; inset: 0; --hint-x: 96%; --hint-y: 50%; }
 .tile {
   display: block; box-sizing: content-box; height: 36px;
   border-top: var(--bw) solid var(--c-ink); border-bottom: var(--bw) solid var(--c-ink);

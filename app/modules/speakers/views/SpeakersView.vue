@@ -74,7 +74,7 @@ const { speakers } = useSpeakers()
   position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 168px; color: var(--c-water); opacity: 0.7;
 }
 /* z-index acima do conteúdo; a altura fica dentro do padding-bottom dele, então não cobre botões. */
-.speakers__town-hit { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: clamp(100px, 12vw, 150px); }
+.speakers__town-hit { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: clamp(100px, 12vw, 150px); --hint-x: 52%; --hint-y: 18%; }
 .speakers__agave { position: absolute; bottom: 0; }
 .speakers__agave--front { left: -10px; width: 170px; color: var(--c-accent); }
 .speakers__agave--back { left: 100px; width: 110px; color: var(--c-water); }

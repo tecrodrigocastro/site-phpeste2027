@@ -68,7 +68,7 @@ import locale from '../locales/pt-br'
 .hill__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hill__monument { position: absolute; left: 10%; bottom: 28%; width: 64%; height: auto; }
 /* Área da dica cultural: mesma caixa do marco (PNG 900x745) e do cacto (viewBox 100x220) */
-.hill__hit { position: absolute; left: 10%; bottom: 28%; width: 64%; aspect-ratio: 900 / 745; z-index: 2; }
+.hill__hit { position: absolute; left: 10%; bottom: 28%; width: 64%; aspect-ratio: 900 / 745; z-index: 2; --hint-x: 74%; --hint-y: 22%; }
 .hill__hit.hill__hit--sepia { bottom: -3%; }
-.cactus-hit { position: absolute; left: -6%; bottom: -4%; width: 14%; aspect-ratio: 100 / 220; z-index: 2; }
+.cactus-hit { position: absolute; left: -6%; bottom: -4%; width: 14%; aspect-ratio: 100 / 220; z-index: 2; --hint-x: 50%; --hint-y: 4%; }
 </style>
