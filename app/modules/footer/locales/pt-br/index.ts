@@ -1,6 +1,8 @@
+import { SLOGAN } from '~/application/shared/seo/siteSeo'
+
 export default {
   logoAlt: 'PHPeste 2027',
-  tagline: 'O encontro da comunidade PHP do Nordeste em João Pessoa.',
+  tagline: `${SLOGAN}, em João Pessoa.`,
   socialLabel: 'Redes da PHP-PB',
   githubLabel: 'GitHub da PHP-PB',
   xLabel: 'PHP-PB no X',

@@ -1,9 +1,11 @@
+import { SLOGAN } from '~/application/shared/seo/siteSeo'
+
 export default {
   eyebrow: 'Sobre o evento',
   titleBefore: 'Mais comunidade,',
   titleAccent: 'novos horizontes',
   paragraphIntro:
-    'O PHPeste é o encontro da comunidade PHP do Nordeste. Em 2027, nos encontramos em João Pessoa para compartilhar conhecimento, fortalecer nossa rede e viver uma experiência incrível em um dos lugares mais especiais do Brasil.',
+    `${SLOGAN}, feita pela comunidade PHP. Em 2027, nos encontramos em João Pessoa para compartilhar conhecimento, fortalecer nossa rede e viver uma experiência incrível em um dos lugares mais especiais do Brasil.`,
   firstEditionBefore: 'O primeiro PHPeste aconteceu aqui mesmo, em João Pessoa, em',
   firstEditionYear: '2015',
   firstEditionMiddle: '. Depois de',

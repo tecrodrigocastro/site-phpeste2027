@@ -1,11 +1,15 @@
 // SEO / GEO / AEO do site. Texto em pt-BR; quando o site ganhar idiomas, estas
 // strings passam a vir dos locales.
+// Slogan do evento: fonte única. Trocar aqui atualiza hero, sobre, rodapé, SEO e JSON-LD.
+export const SLOGAN = 'A maior conferência de devs do Nordeste'
+
 export const SITE = {
   name: 'PHPeste 2027',
-  title: 'PHPeste 2027 | Encontro da comunidade PHP do Nordeste em João Pessoa',
+  slogan: SLOGAN,
+  title: `PHPeste 2027 | ${SLOGAN}, em João Pessoa`,
   description:
-    'O PHPeste 2027 reúne a comunidade PHP do Nordeste em João Pessoa (PB) nos dias 8 e 9 de outubro de 2027. Entre na lista e saiba da abertura de ingressos.',
-  imageAlt: 'PHPeste 2027, encontro da comunidade PHP do Nordeste em João Pessoa',
+    `${SLOGAN}: PHPeste 2027, em João Pessoa (PB), 8 e 9 de outubro de 2027. Entre na lista e saiba quando abrem os ingressos.`,
+  imageAlt: `PHPeste 2027, ${SLOGAN.toLowerCase()}, em João Pessoa`,
   imagePath: '/images/og-phpeste-2027.png',
   locale: 'pt_BR',
   themeColor: 'var(--c-primary)',

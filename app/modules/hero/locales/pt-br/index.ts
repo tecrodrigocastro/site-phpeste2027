@@ -1,3 +1,5 @@
+import { SLOGAN } from '~/application/shared/seo/siteSeo'
+
 export default {
   logoAlt: 'PHPeste 2027 João Pessoa',
   homeLabel: 'PHPeste 2027 — início',
@@ -21,7 +23,7 @@ export default {
   titleAfter: 'de',
   titleEnd: 'tecnologia',
   description:
-    'O PHPeste 2027 chega a João Pessoa para reunir a comunidade PHP do Nordeste em um evento com muito conteúdo, conexões e a energia única do nosso litoral.',
+    `${SLOGAN}. O PHPeste 2027 chega a João Pessoa com muito conteúdo, conexões e a energia única do nosso litoral.`,
   dateTitle: '08 e 09 de outubro',
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',

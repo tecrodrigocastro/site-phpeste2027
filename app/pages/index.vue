@@ -2,6 +2,7 @@
 import { useSiteSeo } from '@/application/shared/composables/useSiteSeo'
 import HeroView from '@/modules/hero/views/HeroView.vue'
 import AboutView from '@/modules/about/views/AboutView.vue'
+import SerTaoMarView from '@/modules/serTaoMar/views/SerTaoMarView.vue'
 import SpeakersView from '@/modules/speakers/views/SpeakersView.vue'
 import ScheduleView from '@/modules/schedule/views/ScheduleView.vue'
 import VenueView from '@/modules/venue/views/VenueView.vue'
@@ -17,6 +18,7 @@ useSiteSeo()
 <template>
   <HeroView />
   <AboutView />
+  <SerTaoMarView />
   <SpeakersView />
   <ScheduleView />
   <VenueView />
