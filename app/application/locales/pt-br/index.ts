@@ -1,6 +1,7 @@
 import login from '../../../modules/login/locales/pt-br'
 import hero from '../../../modules/hero/locales/pt-br'
 import about from '../../../modules/about/locales/pt-br'
+import serTaoMar from '../../../modules/serTaoMar/locales/pt-br'
 import speakers from '../../../modules/speakers/locales/pt-br'
 import schedule from '../../../modules/schedule/locales/pt-br'
 import venue from '../../../modules/venue/locales/pt-br'
@@ -16,6 +17,7 @@ export default {
   login,
   hero,
   about,
+  serTaoMar,
   speakers,
   schedule,
   venue,
