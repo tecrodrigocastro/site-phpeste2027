@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import FaqItem from '../components/FaqItem.vue'
 import { useFaq } from '../composables/useFaq'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('faq')
 
 const { entries } = useFaq()
 

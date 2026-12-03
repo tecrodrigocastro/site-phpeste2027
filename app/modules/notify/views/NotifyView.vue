@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import TileDivider from '@/application/shared/components/TileDivider.vue'
 import NotifyForm from '../components/NotifyForm.vue'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('notify')
 </script>
 
 <template>

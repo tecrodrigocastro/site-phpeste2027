@@ -2,7 +2,9 @@
 import { CalendarDays, MapPin } from '@lucide/vue'
 import TileDivider from '@/application/shared/components/TileDivider.vue'
 import { useVenueInfo } from '../composables/useVenueInfo'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('venue')
 
 const { date, place } = useVenueInfo()
 </script>

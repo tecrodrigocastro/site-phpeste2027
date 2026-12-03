@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Community } from '../types'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('communities')
 
 defineProps<{ community: Community; rotation: number }>()
 </script>

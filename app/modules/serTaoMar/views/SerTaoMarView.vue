@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('serTaoMar')
 </script>
 
 <template>

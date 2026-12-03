@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { SponsorSlot } from '../types'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('sponsors')
 
 defineProps<{ slot: SponsorSlot }>()
 </script>

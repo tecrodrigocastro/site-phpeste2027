@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
 
 export interface HeroNavLink {
   href: string
@@ -9,6 +9,7 @@ export interface HeroNavLink {
 // Estado local do menu móvel (burger) — não é estado global, então fica aqui
 // e não em um store Pinia. Ver docs/ARCHITECTURE.md, "Global state".
 export function useHeroNav() {
+  const locale = useLocale('hero')
   const menuOpen = ref(false)
 
   const links: HeroNavLink[] = [

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { MessageCircle } from '@lucide/vue'
 import { useFooter } from '../composables/useFooter'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('footer')
 
 const { navLinks, socials, communityUrl } = useFooter()
 </script>

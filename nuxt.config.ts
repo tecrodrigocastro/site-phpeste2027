@@ -29,7 +29,7 @@ export default defineNuxtConfig({
   // `nuxt generate`: só prerenderiza as rotas listadas. O login (template) linka
   // para /register, que não existe, e derrubava o build com 404.
   nitro: {
-    prerender: { crawlLinks: false, routes: ['/', '/login'], failOnError: false },
+    prerender: { crawlLinks: false, routes: ['/', '/en', '/login'], failOnError: false },
   },
   vite: {
     plugins: [tailwindcss()]

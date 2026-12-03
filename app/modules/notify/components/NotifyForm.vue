@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import { useNotify } from '../composables/useNotify'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('notify')
 
 const { email, errorMessage, isSubmitting, isSuccess, submit } = useNotify()
 </script>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import CommunityCard from '../components/CommunityCard.vue'
 import { useCommunities } from '../composables/useCommunities'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('communities')
 
 const { communities } = useCommunities()
 // Inclinação alternada dos cartões, como no design.

@@ -4,7 +4,9 @@ import TileDivider from '@/application/shared/components/TileDivider.vue'
 import CultureHint from '@/application/shared/components/CultureHint.vue'
 import SpeakerCard from '../components/SpeakerCard.vue'
 import { useSpeakers } from '../composables/useSpeakers'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('speakers')
 
 const { speakers } = useSpeakers()
 </script>

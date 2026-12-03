@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ArrowRight, CalendarDays, MapPin } from '@lucide/vue'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('hero')
 </script>
 
 <template>

@@ -2,7 +2,9 @@
 import TileDivider from '@/application/shared/components/TileDivider.vue'
 import ScheduleStepCard from '../components/ScheduleStepCard.vue'
 import { useScheduleSteps } from '../composables/useScheduleSteps'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('schedule')
 
 const { steps } = useScheduleSteps()
 </script>
