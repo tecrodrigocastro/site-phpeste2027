@@ -66,7 +66,8 @@ const { speakers } = useSpeakers()
   position: absolute; right: -420px; top: -420px; width: 1000px; height: 1000px; border-radius: 50%;
   background: repeating-conic-gradient(var(--c-ink) 0 6deg, var(--c-ink-2) 6deg 12deg);
 }
-.speakers__sun { position: absolute; right: 30px; top: 30px; width: 150px; }
+/* O centro do sol coincide com o centro dos raios (.speakers__burst): 80px da borda direita e do topo. */
+.speakers__sun { position: absolute; right: 5px; top: 5px; width: 150px; }
 .speakers__town {
   position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 168px; color: var(--c-water); opacity: 0.7;
 }

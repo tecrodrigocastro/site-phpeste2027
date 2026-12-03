@@ -39,7 +39,8 @@ import locale from '../locales/pt-br'
 .notify__burst {
   position: absolute; top: 20%; left: 84%; width: 2600px; height: 2600px; border-radius: 50%; pointer-events: none;
 }
-.notify__sun { position: absolute; right: 6%; top: 40px; width: clamp(110px, 14vw, 190px); }
+/* O centro do sol coincide com o centro dos raios (.notify__burst): 84% / 20%. */
+.notify__sun { position: absolute; left: 84%; top: 20%; transform: translate(-50%, -50%); width: clamp(110px, 14vw, 190px); }
 .notify__wave { position: absolute; left: -5%; width: 110%; bottom: 0; height: 70px; }
 .notify__boat { position: absolute; left: 46%; bottom: 48px; width: 84px; }
 .notify__sun3 { position: absolute; right: -60px; top: -60px; width: clamp(260px, 34vw, 460px); color: var(--c-water-2); opacity: 0.55; }
