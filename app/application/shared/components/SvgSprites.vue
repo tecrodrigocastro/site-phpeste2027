@@ -27,6 +27,39 @@
 <use href="#palm" x="286" y="150" width="100" height="170" style="color:#0B2D52"/>
 <use href="#palm" x="14" y="196" width="66" height="112" style="color:#0F5FA8"/>
 </symbol>
+      <symbol id="beach2" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">
+<clipPath id="b2umb"><path d="M-42 0Q0 -48 42 0Z"/></clipPath>
+<rect width="400" height="440" fill="#BFE6FB"/>
+<path d="M0 0H400V118Q300 96 200 112T0 104Z" fill="#9ED5F4"/>
+<path d="M0 230Q120 210 220 226T400 214V330H0Z" fill="#DDF2FD"/>
+<circle cx="292" cy="118" r="96" fill="#FFFFFF" fill-opacity=".38"/>
+<circle cx="292" cy="118" r="74" fill="#FFF6D6" fill-opacity=".7"/>
+<use href="#sun" x="217" y="43" width="150" height="150"/>
+<use href="#cloud" x="40" y="74" width="124" height="62" style="color:#FFFFFF"/>
+<use href="#cloud" x="258" y="150" width="108" height="54" style="color:#FFFFFF"/>
+<use href="#cloud" x="150" y="190" width="70" height="35" style="color:#FFFFFF;opacity:.85"/>
+<use href="#bird" x="70" y="44" width="30" height="12" style="color:#0B2D52"/><use href="#bird" x="108" y="30" width="22" height="9" style="color:#0B2D52"/><use href="#bird" x="140" y="52" width="18" height="7" style="color:#0B2D52"/>
+<use href="#skyline" x="-12" y="212" width="424" height="106" style="color:#A9D8F5"/>
+<use href="#skyline" x="26" y="232" width="388" height="90" style="color:#FFFFFF"/>
+<rect x="0" y="318" width="400" height="22" fill="#1678C2"/>
+<rect x="0" y="340" width="400" height="22" fill="#1E8EDB"/>
+<rect x="0" y="362" width="400" height="30" fill="#4DB0EF"/>
+<path d="M0 318H400" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3"/>
+<path d="M268 328h26M282 335h38M262 344h30M300 350h24M276 358h22" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" stroke-opacity=".9"/>
+<path d="M30 336q14 -6 28 0t28 0M150 350q14 -6 28 0t28 0M60 368q14 -6 28 0t28 0M330 372q14 -6 28 0t28 0" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+<use href="#boat" x="86" y="300" width="64" height="53"/>
+<use href="#boat" x="168" y="319" width="28" height="23"/>
+<path d="M0 392C70 374 150 396 240 380S350 368 400 376V440H0Z" fill="#F7E4B6"/>
+<path d="M0 410C80 396 170 414 260 402S350 394 400 400V440H0Z" fill="#F0D79C" fill-opacity=".7"/>
+<path d="M0 392C70 374 150 396 240 380S350 368 400 376" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+<g fill="#E2C688"><circle cx="60" cy="424" r="2.5"/><circle cx="120" cy="414" r="2"/><circle cx="188" cy="428" r="2.5"/><circle cx="238" cy="418" r="2"/><circle cx="300" cy="430" r="2.5"/><circle cx="352" cy="418" r="2"/><circle cx="26" cy="408" r="2"/></g>
+<ellipse cx="318" cy="414" rx="46" ry="7" fill="#E2C688" fill-opacity=".7"/>
+<ellipse cx="68" cy="424" rx="30" ry="5" fill="#E2C688" fill-opacity=".7"/>
+<g transform="translate(206 392)"><path d="M0 30V-6" stroke="#0B2D52" stroke-width="3" stroke-linecap="round"/><g transform="translate(0 -6)"><g clip-path="url(#b2umb)"><rect x="-44" y="-50" width="88" height="52" fill="#F5B826"/><path d="M-30 -50h15V2h-15zM0 -50h15V2H0zM30 -50h14V2H30z" fill="#FFFFFF"/><rect x="-44" y="-50" width="14" height="52" fill="#0E78C4" fill-opacity="0"/></g><path d="M-42 0Q0 -48 42 0" fill="none" stroke="#0B2D52" stroke-width="2.5"/></g><ellipse cx="2" cy="32" rx="26" ry="4" fill="#E2C688"/></g>
+<rect x="112" y="404" width="44" height="12" rx="3" fill="#0E78C4" transform="rotate(-6 134 410)"/><path d="M121 405v11M131 404v11M141 403v11M151 402v11" stroke="#FFFFFF" stroke-width="3" transform="rotate(-6 134 410)"/>
+<use href="#palm" x="262" y="222" width="106" height="180" style="color:#0B2D52"/>
+<use href="#palm" x="30" y="296" width="70" height="118" style="color:#0F5FA8"/>
+</symbol>
       <symbol id="sun" viewBox="0 0 160 160"><circle cx="80" cy="80" r="66" fill="none" stroke="#F5B826" stroke-width="16" stroke-dasharray="5 29.1"/><circle cx="80" cy="80" r="46" fill="#F5B826"/><circle cx="80" cy="80" r="35" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.5"/><circle cx="80" cy="80" r="24" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.5"/><circle cx="80" cy="80" r="12" fill="#FFFFFF" fill-opacity=".75"/></symbol>
       <symbol id="church" viewBox="0 0 1200 140"><g fill="currentColor" fill-opacity=".72"><path d="M140 140V70H232V140ZM354 140V62H452V140ZM744 140V82H826V140ZM956 140V98H1044V140ZM1166 140V92H1230V140Z"/></g><g fill="currentColor"><path d="M20 140V86H130V140ZM244 140V94H344V140ZM470 140V52H540V140ZM660 140V52H730V140ZM540 140V84H660V140ZM836 140V66H944V140ZM1054 140V72H1156V140Z"/><path d="M13 89L75.0 60L137 89ZM136 70H236V65H136ZM172.0 65Q186.0 44 200.0 65ZM237 97L294.0 70L351 97ZM350 62H456V57H350ZM348 64H458V58H348ZM532 86L600 42L668 86ZM468 52A37 34 0 0 1 542 52ZM658 52A37 34 0 0 1 732 52ZM502 20H508V30H502ZM692 20H698V30H692ZM504 2V22M499 8H509M695 2V22M690 8H700M737 85L785.0 58L833 85ZM832 66H948V61H832ZM876.0 61Q890.0 40 904.0 61ZM949 101L1000.0 76L1051 101ZM1050 72H1160V67H1050ZM1050 74H1160V68H1050ZM1159 95L1198.0 70L1237 95Z"/><path d="M0 137H1200V140H0Z"/></g><g fill="#0B2D52"><path d="M62 140V127.0a13.0 13.0 0 0 1 26 0V140ZM30 114V105.5a7.5 7.5 0 0 1 15 0V114ZM105 114V105.5a7.5 7.5 0 0 1 15 0V114ZM150 100V84.5a6.5 6.5 0 0 1 13 0V100ZM176 100V84.5a6.5 6.5 0 0 1 13 0V100ZM176 140V123.0a11.0 11.0 0 0 1 22 0V140ZM205 124V112.5a6.5 6.5 0 0 1 13 0V124ZM282 140V126.0a12.0 12.0 0 0 1 24 0V140ZM318 120V111.0a7.0 7.0 0 0 1 14 0V120ZM368 102V83.5a7.5 7.5 0 0 1 15 0V102ZM396 102V83.5a7.5 7.5 0 0 1 15 0V102ZM424 102V83.5a7.5 7.5 0 0 1 15 0V102ZM392 140V125.0a11.0 11.0 0 0 1 22 0V140ZM366 134V124.0a6.0 6.0 0 0 1 12 0V134ZM428 134V124.0a6.0 6.0 0 0 1 12 0V134ZM488 104V87.0a17.0 17.0 0 0 1 34 0V104ZM678 104V87.0a17.0 17.0 0 0 1 34 0V104ZM585 140V117.0a15.0 15.0 0 0 1 30 0V140ZM552 124V109.0a7.0 7.0 0 0 1 14 0V124ZM634 124V109.0a7.0 7.0 0 0 1 14 0V124ZM600 59m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM772 140V127.0a11.0 11.0 0 0 1 22 0V140ZM802 112V102.5a6.5 6.5 0 0 1 13 0V112ZM848 104V87.0a7.0 7.0 0 0 1 14 0V104ZM878 104V87.0a7.0 7.0 0 0 1 14 0V104ZM908 104V87.0a7.0 7.0 0 0 1 14 0V104ZM988 140V125.0a11.0 11.0 0 0 1 22 0V140ZM966 122V113.5a6.5 6.5 0 0 1 13 0V122ZM1020 122V113.5a6.5 6.5 0 0 1 13 0V122ZM1068 112V95.0a7.0 7.0 0 0 1 14 0V112ZM1100 112V95.0a7.0 7.0 0 0 1 14 0V112ZM1132 112V95.0a7.0 7.0 0 0 1 14 0V112ZM1096 140V123.0a11.0 11.0 0 0 1 22 0V140Z"/></g><g fill="#F5B826"><path d="M202 100V84.5a6.5 6.5 0 0 1 13 0V100ZM255 120V111.0a7.0 7.0 0 0 1 14 0V120ZM752 112V102.5a6.5 6.5 0 0 1 13 0V112ZM880 140V123.0a11.0 11.0 0 0 1 22 0V140Z"/></g></symbol>
       <symbol id="cactus" viewBox="0 0 100 220"><g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M50 205V32"/><path d="M50 140H25V86"/><path d="M50 112H76V62"/></g><g fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M50 195V44"/><path d="M25 130V96"/><path d="M76 102V72"/></g></symbol>
