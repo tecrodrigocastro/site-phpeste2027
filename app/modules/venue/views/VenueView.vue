@@ -42,9 +42,14 @@ const { date, place } = useVenueInfo()
           </div>
         </div>
         <div class="venue__art">
-          <svg class="venue__beach only-litoral" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <use href="#beach2" width="400" height="440" />
-          </svg>
+          <img
+            class="venue__photo only-litoral"
+            src="/images/joao-pessoa-letreiro-nascer-do-sol.webp"
+            :alt="locale.photoAlt"
+            width="1280"
+            height="852"
+            loading="lazy"
+          />
           <svg class="venue__beach only-sertao" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <use href="#beach3" width="400" height="360" />
           </svg>
@@ -85,4 +90,6 @@ const { date, place } = useVenueInfo()
   background: var(--c-sky-3); border-left: 3px solid var(--c-ink);
 }
 .venue__beach { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Foto do letreiro: o corte (cover) mantém o letreiro e o sol, que ficam à direita do centro. */
+.venue__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 </style>

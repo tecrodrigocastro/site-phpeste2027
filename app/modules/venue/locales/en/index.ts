@@ -11,6 +11,7 @@ const en: typeof ptBr = {
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',
   placeSubtitle: 'UNIESP - Centro Universitário',
+  photoAlt: 'The João Pessoa sign at sunrise, with the sun in the middle of the "O" and the words "O primeiro sol das Américas" (the first sun of the Americas)',
 }
 
 export default en
