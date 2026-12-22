@@ -1,7 +1,8 @@
 import type { FooterLink, FooterSocial } from '../types'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
 
 export function useFooter() {
+  const locale = useLocale('footer')
   const navLinks: FooterLink[] = [
     { label: locale.navAbout, href: '#sobre' },
     { label: locale.navSpeakers, href: '#palestrantes' },

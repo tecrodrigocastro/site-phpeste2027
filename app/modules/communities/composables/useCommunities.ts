@@ -21,6 +21,7 @@ export function useCommunities() {
     { id: 'php-mg', name: 'PHPMG', logo: logo('php-mg') },
     { id: 'php-pi', name: 'PHPPI', logo: logo('php-pi') },
     { id: 'php-manaus', name: 'Comunidade PHP Manaus', logo: logo('php-manaus') },
+    { id: 'he4rt-devs', name: 'He4rt Devs', logo: logo('he4rt-devs') },
   ]
 
   return { communities }

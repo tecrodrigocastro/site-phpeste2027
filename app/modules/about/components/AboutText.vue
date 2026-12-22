@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
 import { useAboutLinks } from '../composables/useAboutLinks'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('about')
 
 const links = useAboutLinks()
 </script>

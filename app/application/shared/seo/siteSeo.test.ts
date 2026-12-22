@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildJsonLd, SITE } from './siteSeo'
+import { buildJsonLd, SITE, SITE_COPY } from './siteSeo'
 
 describe('buildJsonLd', () => {
   const graph = buildJsonLd('https://phpeste.php-pb.net/')['@graph'] as any[]
@@ -25,5 +25,22 @@ describe('buildJsonLd', () => {
 
   it('keeps the meta description short enough for search snippets', () => {
     expect(SITE.description.length).toBeLessThanOrEqual(160)
+  })
+
+  it('keeps every language description short enough for search snippets', () => {
+    expect(SITE_COPY.en.description.length).toBeLessThanOrEqual(160)
+    expect(SITE_COPY['pt-br'].description.length).toBeLessThanOrEqual(160)
+  })
+})
+
+describe('buildJsonLd in English', () => {
+  const graph = buildJsonLd('https://phpeste.php-pb.net', 'en')['@graph'] as any[]
+  const event = graph.find((node) => node['@type'] === 'Event')
+
+  it('points to the /en page, the English image and language', () => {
+    expect(event.url).toBe('https://phpeste.php-pb.net/en')
+    expect(event.image[0]).toBe('https://phpeste.php-pb.net/images/og-phpeste-2027-en.png')
+    expect(event.inLanguage).toBe('en')
+    expect(graph.find((node) => node['@type'] === 'WebSite').inLanguage).toBe('en')
   })
 })

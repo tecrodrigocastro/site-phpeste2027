@@ -7,7 +7,7 @@ describe('CommunitiesView', () => {
     const wrapper = await mountSuspended(CommunitiesView)
     expect(wrapper.find('section#comunidades').exists()).toBe(true)
     expect(wrapper.get('h2').text()).toContain('comunidades')
-    expect(wrapper.findAll('ul > li')).toHaveLength(15)
+    expect(wrapper.findAll('ul > li')).toHaveLength(16)
   })
 
   it('gives every logo a text alternative', async () => {

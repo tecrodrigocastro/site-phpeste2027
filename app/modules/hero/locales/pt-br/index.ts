@@ -16,6 +16,7 @@ export default {
   themeLabel: 'Tema do site',
   themeLitoral: 'Litoral',
   themeSertao: 'Sertão',
+  languageLabel: 'Idioma',
   notifyMe: 'Quero ser avisado',
   presents: 'PHP-PB apresenta',
   titleBefore: 'Um',

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import CultureHint from '@/application/shared/components/CultureHint.vue'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('about')
 </script>
 
 <template>

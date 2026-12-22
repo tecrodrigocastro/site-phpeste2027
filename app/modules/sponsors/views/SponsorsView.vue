@@ -2,7 +2,9 @@
 import { ArrowRight } from '@lucide/vue'
 import SponsorSlotCard from '../components/SponsorSlotCard.vue'
 import { useSponsors } from '../composables/useSponsors'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('sponsors')
 
 const { slots } = useSponsors()
 </script>

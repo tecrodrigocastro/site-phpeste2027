@@ -4,7 +4,7 @@ export default {
   titleAccent: 'frequentes',
   whenWhereQuestion: 'Quando e onde será o PHPeste 2027?',
   whenWhereAnswer:
-    'Em João Pessoa, na Paraíba, nos dias 8 e 9 de outubro de 2027. O local exato será divulgado aqui e para quem estiver na lista de interesse.',
+    'Em João Pessoa, na Paraíba, nos dias 8 e 9 de outubro de 2027. O evento acontece no UNIESP - Centro Universitário.',
   organizerQuestion: 'Quem organiza o evento?',
   organizerAnswer:
     'A edição de 2027 é organizada pela PHP-PB, comunidade de pessoas desenvolvedoras PHP da Paraíba, com o apoio das comunidades PHP do Nordeste.',
@@ -16,5 +16,5 @@ export default {
     'Sim. A chamada de trabalhos será aberta em breve, com trilhas e prazos publicados aqui. Quem estiver na lista de interesse recebe o aviso na hora.',
   sponsorQuestion: 'Como patrocinar ou apoiar?',
   sponsorAnswer:
-    'Use o botão de patrocínio nesta página ou escreva para o contato no rodapé. Enviamos as cotas e contrapartidas disponíveis.',
+    'Use o botão de patrocínio nesta página e fale com a gente pelo WhatsApp. Enviamos as cotas e contrapartidas disponíveis.',
 }

@@ -7,5 +7,6 @@ export default {
   dateTitle: '08 e 09 de outubro',
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',
-  placeSubtitle: 'Local a confirmar',
+  placeSubtitle: 'UNIESP - Centro Universitário',
+  photoAlt: 'Letreiro de João Pessoa ao nascer do sol, com o sol no centro do "O" e a frase "O primeiro sol das Américas"',
 }

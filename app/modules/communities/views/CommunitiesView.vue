@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import CommunityCard from '../components/CommunityCard.vue'
 import { useCommunities } from '../composables/useCommunities'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('communities')
 
 const { communities } = useCommunities()
 // Inclinação alternada dos cartões, como no design.
-const rotations = [-1.5, 1, -1, 1.5, -1, 1.5, -1.5, 1, -1, 1.5, -1.5, 1, -1, 1.5, -1]
+const rotations = [-1.5, 1, -1, 1.5, -1, 1.5, -1.5, 1, -1, 1.5, -1.5, 1, -1, 1.5, -1, 1]
 </script>
 
 <template>
@@ -44,11 +46,17 @@ const rotations = [-1.5, 1, -1, 1.5, -1, 1.5, -1.5, 1, -1, 1.5, -1.5, 1, -1, 1.5
   position: relative; list-style: none; margin: 0; padding: 0; width: 100%;
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px 22px;
 }
+/* A última linha incompleta fica centralizada em vez de colada à esquerda. */
+@media (min-width: 1101px) {
+  .communities__grid > :last-child:nth-child(5n + 1) { grid-column: 3; }
+}
 @media (max-width: 1100px) {
   .communities__grid { grid-template-columns: repeat(3, 1fr); }
+  .communities__grid > :last-child:nth-child(3n + 1) { grid-column: 2; }
 }
 @media (max-width: 860px) {
   .communities__grid { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; }
+  .communities__grid > :last-child:nth-child(3n + 1) { grid-column: auto; }
   .communities__grid > :last-child:nth-child(odd) {
     grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px);
   }

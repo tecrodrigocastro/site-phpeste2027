@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue'
-import culture from '@/modules/culture/locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
 import type { CultureItemKey } from '@/modules/culture/types'
 
 // Área sensível sobre uma ilustração cultural (farol, sol, azulejo…). Mostra um
@@ -19,6 +19,7 @@ const bubble = ref<HTMLElement | null>(null)
 const open = ref(false)
 const bubbleStyle = ref<Record<string, string>>({ top: '0px', left: '0px', visibility: 'hidden' })
 
+const culture = useLocale('culture')
 const entry = computed(() => culture.items[props.item])
 const label = computed(() => `${culture.learnMore}: ${entry.value.title}`)
 

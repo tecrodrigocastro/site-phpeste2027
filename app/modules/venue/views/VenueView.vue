@@ -2,7 +2,9 @@
 import { CalendarDays, MapPin } from '@lucide/vue'
 import TileDivider from '@/application/shared/components/TileDivider.vue'
 import { useVenueInfo } from '../composables/useVenueInfo'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('venue')
 
 const { date, place } = useVenueInfo()
 </script>
@@ -40,13 +42,17 @@ const { date, place } = useVenueInfo()
           </div>
         </div>
         <div class="venue__art">
-          <svg class="venue__beach only-litoral" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <use href="#beach" width="400" height="360" />
-          </svg>
+          <img
+            class="venue__photo only-litoral"
+            src="/images/joao-pessoa-letreiro-nascer-do-sol.webp"
+            :alt="locale.photoAlt"
+            width="1280"
+            height="852"
+            loading="lazy"
+          />
           <svg class="venue__beach only-sertao" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <use href="#beach3" width="400" height="360" />
           </svg>
-          <svg class="venue__sun only-litoral" viewBox="0 0 160 160" aria-hidden="true"><use href="#sun" width="160" height="160" /></svg>
         </div>
       </div>
     </div>
@@ -84,5 +90,6 @@ const { date, place } = useVenueInfo()
   background: var(--c-sky-3); border-left: 3px solid var(--c-ink);
 }
 .venue__beach { position: absolute; inset: 0; width: 100%; height: 100%; }
-.venue__sun { position: absolute; right: 6%; top: 5%; width: 30%; max-width: 140px; }
+/* Foto do letreiro: o corte (cover) mantém o letreiro e o sol, que ficam à direita do centro. */
+.venue__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 </style>

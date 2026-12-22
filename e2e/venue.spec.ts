@@ -7,7 +7,8 @@ test.describe('venue', () => {
     const section = page.locator('#local')
     await expect(section.getByRole('heading', { level: 2 })).toContainText('sol nasce primeiro')
     await expect(section.getByText('08 e 09 de outubro')).toBeVisible()
-    await expect(section.getByText('Local a confirmar')).toBeVisible()
+    await expect(section.getByText('UNIESP - Centro Universitário')).toBeVisible()
+    await expect(section.getByRole('img', { name: /Letreiro de João Pessoa/ })).toBeVisible()
   })
 
   test('the "Local" nav link scrolls to the section', async ({ page, goto }) => {

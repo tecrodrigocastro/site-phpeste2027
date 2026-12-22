@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import CultureHint from '@/application/shared/components/CultureHint.vue'
-import locale from '../locales/pt-br'
+import { useLocale } from '@/application/shared/composables/useLocale'
+
+const locale = useLocale('hero')
 </script>
 
 <template>
@@ -24,7 +26,7 @@ import locale from '../locales/pt-br'
   <div class="hill">
     <svg viewBox="0 0 500 360" class="hill__art" aria-hidden="true">
       <use href="#palm" x="392" y="96" width="100" height="170" style="color: var(--c-ink)" />
-      <use href="#palm" x="344" y="150" width="62" height="105" style="color: var(--c-water-2)" />
+      <use href="#palm2" x="344" y="150" width="62" height="105" style="color: var(--c-water-2)" />
       <path d="M0 360 C20 300 90 262 190 254 C300 246 420 256 500 276 V360Z" fill="var(--c-ink)" />
       <path d="M60 320q18 -8 36 0t36 0M300 326q18 -8 36 0t36 0" fill="none" stroke="var(--c-sky)" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
     </svg>
