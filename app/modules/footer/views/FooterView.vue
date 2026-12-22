@@ -38,8 +38,7 @@ const { navLinks, socials, communityUrl } = useFooter()
         <span>{{ locale.venueCountry }}</span>
       </div>
       <div class="footer__col">
-        <h3>{{ locale.contactTitle }}</h3>
-        <span>{{ locale.contactEmail }}</span>
+        <h3>{{ locale.communityTitle }}</h3>
         <a :href="communityUrl" target="_blank" rel="noopener">{{ locale.communitySite }}</a>
       </div>
     </div>

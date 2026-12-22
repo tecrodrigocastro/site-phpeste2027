@@ -7,7 +7,7 @@ const en: typeof ptBr = {
   titleAccent: 'asked questions',
   whenWhereQuestion: 'When and where is PHPeste 2027?',
   whenWhereAnswer:
-    'In João Pessoa, Paraíba, Brazil, on October 8 and 9, 2027. The exact venue will be announced here and to everyone on the interest list.',
+    'In João Pessoa, Paraíba, Brazil, on October 8 and 9, 2027. The event takes place at UNIESP - Centro Universitário.',
   organizerQuestion: 'Who organizes the event?',
   organizerAnswer:
     'The 2027 edition is organized by PHP-PB, the community of PHP developers in Paraíba, with support from PHP communities across the Northeast.',
@@ -19,7 +19,7 @@ const en: typeof ptBr = {
     'Yes. The call for papers will open soon, with tracks and deadlines published here. People on the interest list are notified right away.',
   sponsorQuestion: 'How can I sponsor or support?',
   sponsorAnswer:
-    'Use the sponsorship button on this page or write to the contact in the footer. We will send you the available packages and benefits.',
+    'Use the sponsorship button on this page and message us on WhatsApp. We will send you the available packages and benefits.',
 }
 
 export default en

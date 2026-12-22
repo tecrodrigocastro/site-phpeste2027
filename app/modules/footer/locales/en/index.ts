@@ -19,8 +19,7 @@ const en: typeof ptBr = {
   venueTitle: 'Venue',
   venueCity: 'João Pessoa - PB',
   venueCountry: 'Brazil',
-  contactTitle: 'Contact',
-  contactEmail: '[CONTACT E-MAIL]',
+  communityTitle: 'Community',
   communitySite: 'php-pb.net',
   copyright: '© 2027 PHPeste. Made by the community, for the community.',
 }

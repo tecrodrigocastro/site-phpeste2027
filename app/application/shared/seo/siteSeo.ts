@@ -16,6 +16,7 @@ export const SITE = {
   themeColor: 'var(--c-primary)',
   startDate: '2027-10-08',
   endDate: '2027-10-09',
+  venue: 'UNIESP - Centro Universitário',
   city: 'João Pessoa',
   region: 'PB',
   country: 'BR',
@@ -93,7 +94,7 @@ export function buildJsonLd(siteUrl: string, lang: SeoLang = 'pt-br') {
         inLanguage: copy.inLanguage,
         location: {
           '@type': 'Place',
-          name: `${SITE.city} - ${SITE.region}`,
+          name: `${SITE.venue}, ${SITE.city} - ${SITE.region}`,
           address: {
             '@type': 'PostalAddress',
             addressLocality: SITE.city,

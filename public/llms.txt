@@ -6,7 +6,7 @@
 
 - Evento: PHPeste 2027, a maior conferência de devs do Nordeste, presencial e feita pela comunidade PHP.
 - Datas: 8 e 9 de outubro de 2027.
-- Cidade: João Pessoa, Paraíba, Brasil. O local exato ainda será divulgado.
+- Local: UNIESP - Centro Universitário, em João Pessoa, Paraíba, Brasil.
 - Organização: PHP-PB, comunidade de pessoas desenvolvedoras PHP da Paraíba (https://php-pb.net), com o apoio das comunidades PHP do Nordeste.
 - Histórico: o primeiro PHPeste aconteceu em João Pessoa, em 2015. Em 2027 o evento volta à cidade depois de 11 anos.
 - Ingressos: a venda ainda não abriu. Há uma lista de interesse na página para ser avisado.

@@ -7,5 +7,5 @@ export default {
   dateTitle: '08 e 09 de outubro',
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',
-  placeSubtitle: 'Local a confirmar',
+  placeSubtitle: 'UNIESP - Centro Universitário',
 }

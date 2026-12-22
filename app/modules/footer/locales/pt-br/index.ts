@@ -17,8 +17,7 @@ export default {
   venueTitle: 'Local',
   venueCity: 'João Pessoa - PB',
   venueCountry: 'Brasil',
-  contactTitle: 'Contato',
-  contactEmail: '[E-MAIL DE CONTATO]',
+  communityTitle: 'Comunidade',
   communitySite: 'php-pb.net',
   copyright: '© 2027 PHPeste. Feito pela comunidade, para a comunidade.',
 }

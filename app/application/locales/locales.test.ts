@@ -33,7 +33,7 @@ describe('locales: en espelha pt-br', () => {
     // Nomes próprios, marcas e textos de arte que valem nos dois idiomas.
     const allowed = new Set([
       'PHP PB', 'php-pb.net', 'SER', 'TÃO', 'MAR', 'https://php-pb.net', 'https://phpeste.dev',
-      'PHPeste 2027 João Pessoa', 'Sertão', 'João Pessoa - PB', 'PHPeste 2027', 'PHPESTE · 2027 · PARAÍBA ·',
+      'PHPeste 2027 João Pessoa', 'Sertão', 'UNIESP - Centro Universitário', 'João Pessoa - PB', 'PHPeste 2027', 'PHPESTE · 2027 · PARAÍBA ·',
     ])
     const ptTexts = new Set(strings(site))
     const same = strings(en).filter((text) => ptTexts.has(text) && !allowed.has(text) && /[a-zà-ú]{4,}/i.test(text))

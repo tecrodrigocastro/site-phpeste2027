@@ -10,7 +10,7 @@ const en: typeof ptBr = {
   dateTitle: 'October 8–9',
   dateSubtitle: '2027',
   placeTitle: 'João Pessoa - PB',
-  placeSubtitle: 'Venue to be confirmed',
+  placeSubtitle: 'UNIESP - Centro Universitário',
 }
 
 export default en

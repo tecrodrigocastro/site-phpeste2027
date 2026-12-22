@@ -8,7 +8,7 @@ describe('useVenueInfo', () => {
     expect(place.title).toBe('João Pessoa - PB')
   })
 
-  it('says the exact venue is still to be confirmed', () => {
-    expect(useVenueInfo().place.subtitle).toBe('Local a confirmar')
+  it('names the venue: UNIESP - Centro Universitário', () => {
+    expect(useVenueInfo().place.subtitle).toBe('UNIESP - Centro Universitário')
   })
 })

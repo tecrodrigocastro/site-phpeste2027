@@ -10,6 +10,6 @@ describe('VenueView', () => {
     expect(wrapper.text()).toContain('08 e 09 de outubro')
     expect(wrapper.text()).toContain('2027')
     expect(wrapper.text()).toContain('João Pessoa - PB')
-    expect(wrapper.text()).toContain('Local a confirmar')
+    expect(wrapper.text()).toContain('UNIESP - Centro Universitário')
   })
 })
