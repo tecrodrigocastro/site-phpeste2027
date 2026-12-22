@@ -1,0 +1,1 @@
+import{I as e,b as t,d as n}from"./B70Lm6Q9.js";import{t as r}from"./DSKX5PDq.js";var i=t({__name:`index`,setup(t){return(t,i)=>(e(),n(r))}});export{i as default};
