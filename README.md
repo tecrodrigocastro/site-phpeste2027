@@ -1,89 +1,99 @@
-# base_nuxt_modular
+# PHPeste 2027: event website
 
 [Versão em português](README.pt-BR.md)
 
-A Nuxt 4 **template** with a module-per-feature convention (`app/modules/{name}/`: types → services → composables → components → views), extracted from a real production app's own architecture document instead of invented from scratch.
+Website of **PHPeste 2027**, the biggest developer conference in Northeast Brazil: **October 8–9, 2027**, at UNIESP - Centro Universitário, in **João Pessoa (PB)**. Organized by the [PHP-PB](https://php-pb.net) community.
 
-This repo is a [GitHub template repository](https://docs.github.com/articles/creating-a-repository-from-a-template) — use the **"Use this template"** button (or `gh repo create my-project --template tecrodrigocastro/base_nuxt_modular`) to start a new frontend with this content and a fresh Git history, not extended into a product itself — same spirit as [`base_clean_arch_bloc`](../base_clean_arch_bloc) (its Flutter counterpart) and [`base_laravel_modular`](../base_laravel_modular), the Laravel monorepo this frontend is designed to sit next to as `apps/web`.
+**Live:** <https://phpeste.php-pb.net> (Portuguese) · <https://phpeste.php-pb.net/en> (English)
 
-> **Status:** runnable and tested. `login` is a complete, working reference module (types, service + error class, composable, component, view, tests for every layer — unit and end-to-end). 40 unit tests pass, 6 Playwright e2e tests pass, typecheck passes, `npm run build` produces a working production build.
+It is a static, fully prerendered Nuxt site: landing page with the event pitch, schedule, speakers, sponsorship call, partner communities, FAQ, venue and a sign-up list for ticket news. Two visual themes (**Litoral** and **Sertão**) and two languages (**pt-BR** and **English**).
+
+## Stack
+
+- [Nuxt 4](https://nuxt.com) + Vue 3 (`<script setup lang="ts">`), static generation (`nuxt generate`)
+- Tailwind CSS v4 + [DaisyUI](https://daisyui.com), design tokens as CSS variables
+- Pinia (session store inherited from the template), `@lucide/vue` icons
+- Vitest (unit/component) + Playwright (end to end)
+
+## Running locally
 
 ```bash
 npm install
-npx playwright install chromium   # once — downloads the browser Playwright drives
+npx playwright install chromium   # once, only needed for the e2e tests
 cp .env.example .env
-npm run dev
-npm test           # vitest — fast, mocks the composable boundary
-npm run test:e2e   # playwright — real browser, mocks only the network
+npm run dev                       # http://localhost:3000
 ```
 
-> **Working with AI assistants**: this project ships a `CLAUDE.md` and `.claude/rules/` so Claude Code (or any assistant that reads `CLAUDE.md`) already knows the architecture and naming conventions before generating anything.
+| Command | What it does |
+|---|---|
+| `npm run dev` | dev server |
+| `npm run generate` | static build into `.output/public` (what gets deployed) |
+| `npm run preview` | serves the production build |
+| `npm test` | Vitest, fast, one test per layer of each module |
+| `npm run test:e2e` | Playwright against a real browser (boots its own Nuxt server) |
+| `npm run typecheck` | `nuxt typecheck` (vue-tsc); also enforces pt-BR/English key parity |
 
-## The idea
-
-Every feature is a module under `app/modules/{name}/`, with a strict layer separation: `types/` (interfaces only) → `services/` (raw backend calls, no response translation) → `composables/` (state + translation + error mapping) → `components/` (each makes its own requests) → `views/` (orchestration only, no service calls). Full rules: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
-`login` is the reference module — imitate its shape when creating a new one. `app/application/shared/` holds cross-cutting composables/services (like `useLogout`) that more than one module needs but that aren't global state; `app/stores/` (Pinia) is reserved for state that's genuinely global — `authStore` is the only one here.
+A change to a screen or form flow is not verified by `npm test` alone: run `npm run test:e2e` too.
 
 ## Structure
 
 ```
 app/
   application/
-    locales/pt-br/index.ts        # aggregates every module's locale — one import+key per module
+    locales/{pt-br,en}/index.ts   # aggregate every module's texts, one key per module
     shared/
-      composables/                 # cross-cutting, not owned by one module (useLogout, useAuthSubmit)
-      services/                    # backend calls not owned by one module (authService)
-  infrastructure/
-    http/HttpClient.ts             # the only place that calls fetch() — Bearer auth, Laravel-shaped errors
-  modules/
-    login/                         # reference module
-      types/index.ts
-      services/{loginService,loginError}.ts
-      composables/useLogin.ts
-      components/LoginForm.vue
-      views/LoginView.vue
-      locales/pt-br/index.ts
-      router/index.ts              # documental — Nuxt file-based routing resolves navigation today
-  stores/
-    authStore.ts                   # the one legitimate global (Pinia) store — session data
+      components/                 # SiteHome, LanguageToggle, ThemeToggle, CultureHint, TileDivider, SvgSprites
+      composables/                # useLocale/useLang, useTheme, useSiteSeo, ...
+      seo/siteSeo.ts              # event data, slogan, per-language SEO copy, JSON-LD
+  modules/                        # one folder per page section (types, composables, components, views, locales)
+    hero  about  serTaoMar  schedule  speakers  sponsors
+    communities  venue  faq  notify  footer  culture
+    login                         # reference module inherited from the template, not part of the public site
   pages/
-    login.vue                      # wires the login module into Nuxt's file-based router
-    index.vue
-  plugins/
-    auth.client.ts                 # hydrates authStore from localStorage on boot
-e2e/
-  login.spec.ts                    # Playwright — real browser, mocks only the network boundary
+    index.vue                     # "/"   (pt-BR)
+    en/index.vue                  # "/en" (English), same SiteHome component
+    login.vue
+e2e/                              # Playwright specs, one per section plus theme and language
+public/                           # images, OG images, robots.txt, sitemap.xml, llms.txt
+docs/ARCHITECTURE.md              # layer rules of the module convention
 ```
 
-## Core rules
+## How some things work
 
-- A module's `services/` never translates the API response — only the composable does.
-- A module's `views/` never calls a service directly.
-- No per-module Pinia store — global state is only for things genuinely read across unrelated parts of the app.
-- Every module with a view is registered in Nuxt's file-based routing and in `app/application/locales/pt-br/index.ts`.
+- **Languages:** each language is its own static page (`/` and `/en`). The language comes from the route, with no i18n library: `useLocale('<module>')` returns that module's texts for the current page. Every module has `locales/pt-br` and `locales/en`; the English one is typed as `typeof ptBr`, so a missing or extra key breaks `npm run typecheck`. New text goes in **both** languages.
+- **Themes:** `:root` is Litoral (default) and `[data-theme='sertao']` redefines colors, fonts and shape tokens (border, shadow, radii). Components only use `var(--c-…)` tokens, never raw hex. The choice persists in `localStorage` and is applied before first paint by an inline script, so there is no flash. Theme-specific art uses the `.only-litoral` / `.only-sertao` classes (both are in the HTML; CSS hides one).
+- **Culture hints:** hovering, focusing or tapping elements of the artwork (lighthouse, sun, tiles, historic center…) opens a short balloon about local culture. Texts live in `modules/culture/locales`.
+- **SEO / GEO:** per-language title, description, canonical, `hreflang`, Open Graph and JSON-LD (`useSiteSeo`), `sitemap.xml` with alternates, `robots.txt` and `llms.txt`. Event data (dates, venue, slogan) has a single source: `app/application/shared/seo/siteSeo.ts`.
+- **New prerendered route:** add it to `nitro.prerender.routes` in `nuxt.config.ts` and to the sitemap. A translated page needs a `/en/...` route.
 
-Full rationale: [`.claude/rules/architecture.md`](.claude/rules/architecture.md). Naming table: [`.claude/rules/naming-conventions.md`](.claude/rules/naming-conventions.md).
+## Deploy
 
-## UI kit
+The site is static and hosted on Hostinger at `phpeste.php-pb.net`. The Hostinger site pulls the **`deploy`** branch of this repository, and every push to it republishes the site. That branch holds **only the build output** (no source), so don't edit it by hand.
 
-[DaisyUI](https://daisyui.com/) is wired via Tailwind v4's CSS-first plugin syntax (`@plugin 'daisyui';` in `app/assets/css/main.css`, no config file needed). `LoginForm.vue` is the reference for the intended markup — `fieldset`/`label`/`input`/`btn`/`alert` component classes, not raw utilities, for form controls, buttons and alerts.
+```bash
+git checkout main && git pull
+npm run generate
 
-## Testing
+# publish the build as the only commit of the `deploy` branch
+cd .output/public
+git init -q -b deploy
+git add -A
+git commit -q -m "deploy: build $(git -C ../.. rev-parse --short HEAD)"
+git remote add origin git@github.com:tecrodrigocastro/site-phpeste2027.git
+git push -f origin deploy
+```
 
-Two layers: `npm test` (Vitest) mocks the composable/service boundary and runs fast — one test per layer of a module. `npm run test:e2e` (Playwright, `e2e/*.spec.ts`) drives an actual browser against an ephemeral Nuxt server, mocking only the network (`page.route()`), so it catches real hydration/accessibility/navigation bugs the component tests can't. A screen or form-flow change isn't verified by `npm test` alone — see [`.claude/rules/architecture.md`](.claude/rules/architecture.md), "Testing", for when to reach for each.
+Optional environment variables (`.env`): `NUXT_PUBLIC_SITE_URL` (defaults to `https://phpeste.php-pb.net`) and `NUXT_PUBLIC_API_BASE` (only used by the template's `login` module).
 
-## Why the backend error shape is opinionated
+## Architecture and conventions
 
-`HttpClient.ts` expects a Laravel-style `{message, errors}` JSON body on non-2xx responses, and Bearer-token auth matching a Sanctum-style `{user, token}` login response — built to pair with [`base_laravel_modular`](../base_laravel_modular)'s `apps/backend`. That backend doesn't have `/auth/login`/`/auth/logout` built yet (no Sanctum installed there as of this writing) — see that repo's roadmap.
+The project started from [`base_nuxt_modular`](https://github.com/tecrodrigocastro/base_nuxt_modular), a Nuxt template with a module-per-feature convention (`app/modules/{name}/`: types → services → composables → components → views). The rules are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`.claude/rules/architecture.md`](.claude/rules/architecture.md) and [`.claude/rules/naming-conventions.md`](.claude/rules/naming-conventions.md); `CLAUDE.md` gives AI assistants the same context. In short:
 
-## Roadmap
+- a module's `services/` never translate the API response (only composables do), and `views/` never call services directly;
+- no per-module Pinia store; global state lives in `app/stores/`;
+- every module with a view is registered in `app/pages/` and in both locale aggregators;
+- unit tests are colocated (`*.test.ts`); Playwright specs live in `e2e/`.
 
-- [x] `login` as a fully-implemented reference module (types, service+error, composable, component, view — all tested).
-- [x] `authStore` + `useAuthSubmit`/`useLogout` as the shared session pattern.
-- [x] DaisyUI wired and demonstrated in `LoginForm.vue`.
-- [x] Playwright e2e suite (`e2e/login.spec.ts`, 6 cases) alongside the Vitest unit/component suite.
-- [ ] No generator/skill scaffolding a new module yet — by hand, following `login`'s shape.
-- [ ] `register` (the natural second consumer of `useAuthSubmit`) isn't built.
-- [ ] No navigation chrome (sidebar/navbar) yet.
-- [ ] `apps/backend`'s Sanctum-shaped auth endpoints — needed for this app to talk to a real backend.
+## Contact
+
+Sponsorship and partnerships: use the "I want to sponsor" button on the site (WhatsApp). Community: [php-pb.net](https://php-pb.net).
