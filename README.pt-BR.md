@@ -1,89 +1,99 @@
-# base_nuxt_modular
+# PHPeste 2027: site do evento
 
 [English version](README.md)
 
-Um **template** Nuxt 4 com convenção de módulo por feature (`app/modules/{nome}/`: types → services → composables → components → views), extraído do documento de arquitetura de um app de produção real, em vez de inventado do zero.
+Site do **PHPeste 2027**, a maior conferência de devs do Nordeste: **8 e 9 de outubro de 2027**, na UNIESP - Centro Universitário, em **João Pessoa (PB)**. Organização da comunidade [PHP-PB](https://php-pb.net).
 
-Este repositório é um [template repository do GitHub](https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) — use o botão **"Use this template"** (ou `gh repo create meu-projeto --template tecrodrigocastro/base_nuxt_modular`) pra começar um frontend novo com esse conteúdo e histórico de Git limpo, não pra crescer virando um produto em si — mesmo espírito do [`base_clean_arch_bloc`](../base_clean_arch_bloc) (seu equivalente em Flutter) e do [`base_laravel_modular`](../base_laravel_modular), o monorepo Laravel que este frontend é pensado pra acompanhar como `apps/web`.
+**No ar:** <https://phpeste.php-pb.net> (português) · <https://phpeste.php-pb.net/en> (inglês)
 
-> **Status:** roda e é testado. `login` é um módulo de referência completo e funcionando (types, service + classe de erro, composable, componente, view, testes de cada camada — unitário e ponta a ponta). 40 testes unitários passam, 6 testes Playwright e2e passam, o typecheck passa, `npm run build` gera um build de produção funcionando.
+É um site Nuxt estático, todo prerenderizado: landing page com a apresentação do evento, programação, palestrantes, chamada de patrocínio, comunidades parceiras, FAQ, local e uma lista de cadastro para novidades dos ingressos. Dois temas visuais (**Litoral** e **Sertão**) e dois idiomas (**pt-BR** e **inglês**).
+
+## Stack
+
+- [Nuxt 4](https://nuxt.com) + Vue 3 (`<script setup lang="ts">`), geração estática (`nuxt generate`)
+- Tailwind CSS v4 + [DaisyUI](https://daisyui.com), design tokens em variáveis CSS
+- Pinia (store de sessão herdada do template), ícones `@lucide/vue`
+- Vitest (unitário/componente) + Playwright (ponta a ponta)
+
+## Rodando localmente
 
 ```bash
 npm install
-npx playwright install chromium   # uma vez — baixa o navegador que o Playwright dirige
+npx playwright install chromium   # uma vez, só para os testes e2e
 cp .env.example .env
-npm run dev
-npm test           # vitest — rápido, mocka a fronteira do composable
-npm run test:e2e   # playwright — navegador real, mocka só a rede
+npm run dev                       # http://localhost:3000
 ```
 
-> **Trabalhando com assistentes de IA**: este projeto tem `CLAUDE.md` e `.claude/rules/` pra que o Claude Code (ou qualquer assistente que leia `CLAUDE.md`) já conheça a arquitetura e as convenções de nomenclatura antes de gerar qualquer coisa.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento |
+| `npm run generate` | build estático em `.output/public` (é isso que vai para o ar) |
+| `npm run preview` | serve o build de produção |
+| `npm test` | Vitest, rápido, um teste por camada de cada módulo |
+| `npm run test:e2e` | Playwright num navegador real (sobe o próprio servidor Nuxt) |
+| `npm run typecheck` | `nuxt typecheck` (vue-tsc); também garante a paridade de chaves pt-BR/inglês |
 
-## A ideia
-
-Toda feature é um módulo em `app/modules/{nome}/`, com separação estrita de camadas: `types/` (só interfaces) → `services/` (chamada crua ao backend, sem tradução de resposta) → `composables/` (estado + tradução + mapeamento de erro) → `components/` (cada um faz suas próprias requests) → `views/` (só orquestração, sem chamada de serviço). Regras completas: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
-`login` é o módulo de referência — imite a forma dele ao criar um novo. `app/application/shared/` guarda composables/services reaproveitados entre módulos (como `useLogout`) que não são estado global; `app/stores/` (Pinia) é reservado pra estado genuinamente global — `authStore` é o único aqui.
+Mudou uma tela ou um fluxo de formulário? `npm test` sozinho não basta: rode também `npm run test:e2e`.
 
 ## Estrutura
 
 ```
 app/
   application/
-    locales/pt-br/index.ts        # agrega o locale de cada módulo — um import+chave por módulo
+    locales/{pt-br,en}/index.ts   # agregam os textos de cada módulo, uma chave por módulo
     shared/
-      composables/                 # reaproveitado entre módulos, não é de um só (useLogout, useAuthSubmit)
-      services/                    # chamada ao backend não pertencente a um módulo (authService)
-  infrastructure/
-    http/HttpClient.ts             # único lugar que chama fetch() — auth Bearer, erros no formato Laravel
-  modules/
-    login/                         # módulo de referência
-      types/index.ts
-      services/{loginService,loginError}.ts
-      composables/useLogin.ts
-      components/LoginForm.vue
-      views/LoginView.vue
-      locales/pt-br/index.ts
-      router/index.ts              # documental — quem resolve navegação hoje é o file-based routing do Nuxt
-  stores/
-    authStore.ts                   # a única store global (Pinia) legítima — dados de sessão
+      components/                 # SiteHome, LanguageToggle, ThemeToggle, CultureHint, TileDivider, SvgSprites
+      composables/                # useLocale/useLang, useTheme, useSiteSeo, ...
+      seo/siteSeo.ts              # dados do evento, slogan, SEO por idioma, JSON-LD
+  modules/                        # uma pasta por seção da página (types, composables, components, views, locales)
+    hero  about  serTaoMar  schedule  speakers  sponsors
+    communities  venue  faq  notify  footer  culture
+    login                         # módulo de referência herdado do template, fora do site público
   pages/
-    login.vue                      # registra o módulo login no router de arquivos do Nuxt
-    index.vue
-  plugins/
-    auth.client.ts                 # hidrata o authStore a partir do localStorage no boot
-e2e/
-  login.spec.ts                    # Playwright — navegador real, mocka só a fronteira de rede
+    index.vue                     # "/"   (pt-BR)
+    en/index.vue                  # "/en" (inglês), mesmo componente SiteHome
+    login.vue
+e2e/                              # specs Playwright, uma por seção mais tema e idioma
+public/                           # imagens, imagens OG, robots.txt, sitemap.xml, llms.txt
+docs/ARCHITECTURE.md              # regras de camada da convenção de módulos
 ```
 
-## Regras principais
+## Como algumas coisas funcionam
 
-- O `services/` de um módulo nunca traduz a resposta da API — só o composable faz isso.
-- O `views/` de um módulo nunca chama serviço direto.
-- Sem store Pinia por módulo — estado global é só pra coisa lida de verdade em partes não relacionadas do app.
-- Todo módulo com view é registrado no file-based routing do Nuxt e em `app/application/locales/pt-br/index.ts`.
+- **Idiomas:** cada idioma é uma página estática própria (`/` e `/en`). O idioma vem da rota, sem biblioteca de i18n: `useLocale('<módulo>')` devolve os textos do módulo para a página atual. Todo módulo tem `locales/pt-br` e `locales/en`; o inglês é tipado como `typeof ptBr`, então chave faltando ou sobrando quebra o `npm run typecheck`. Texto novo vai nos **dois** idiomas.
+- **Temas:** `:root` é o Litoral (padrão) e `[data-theme='sertao']` redefine cores, fontes e tokens de forma (borda, sombra, raios). Os componentes só usam tokens `var(--c-…)`, nunca hex direto. A escolha fica no `localStorage` e é aplicada antes da primeira pintura por um script inline, sem piscar. A arte específica de cada tema usa as classes `.only-litoral` / `.only-sertao` (as duas estão no HTML; o CSS esconde uma).
+- **Dicas culturais:** passar o mouse, focar com o teclado ou tocar em elementos da arte (farol, sol, azulejo, centro histórico…) abre um balão curto sobre a cultura local. Os textos ficam em `modules/culture/locales`.
+- **SEO / GEO:** título, descrição, canonical, `hreflang`, Open Graph e JSON-LD por idioma (`useSiteSeo`), `sitemap.xml` com alternates, `robots.txt` e `llms.txt`. Os dados do evento (datas, local, slogan) têm uma fonte única: `app/application/shared/seo/siteSeo.ts`.
+- **Nova rota prerenderizada:** adicione em `nitro.prerender.routes` no `nuxt.config.ts` e no sitemap. Uma página traduzida precisa de rota `/en/...`.
 
-Justificativa completa: [`.claude/rules/architecture.md`](.claude/rules/architecture.md). Tabela de nomenclatura: [`.claude/rules/naming-conventions.md`](.claude/rules/naming-conventions.md).
+## Deploy
 
-## Kit de UI
+O site é estático e fica na Hostinger, em `phpeste.php-pb.net`. O site da Hostinger puxa a branch **`deploy`** deste repositório, e cada push nela republica o site. Essa branch guarda **só o resultado do build** (sem código-fonte), então não edite à mão.
 
-O [DaisyUI](https://daisyui.com/) está plugado via sintaxe CSS-first do Tailwind v4 (`@plugin 'daisyui';` em `app/assets/css/main.css`, sem arquivo de config). O `LoginForm.vue` é a referência da marcação esperada — classes de componente `fieldset`/`label`/`input`/`btn`/`alert`, não utilitário cru, pra campo de formulário, botão e alerta.
+```bash
+git checkout main && git pull
+npm run generate
 
-## Testes
+# publica o build como único commit da branch `deploy`
+cd .output/public
+git init -q -b deploy
+git add -A
+git commit -q -m "deploy: build $(git -C ../.. rev-parse --short HEAD)"
+git remote add origin git@github.com:tecrodrigocastro/site-phpeste2027.git
+git push -f origin deploy
+```
 
-Duas camadas: `npm test` (Vitest) mocka a fronteira do composable/service e roda rápido — um teste por camada de um módulo. `npm run test:e2e` (Playwright, `e2e/*.spec.ts`) dirige um navegador real contra um servidor Nuxt efêmero, mockando só a rede (`page.route()`), então pega bug real de hidratação/acessibilidade/navegação que o teste de componente não pega. Uma mudança de tela ou fluxo de formulário não está verificada só com `npm test` — ver [`.claude/rules/architecture.md`](.claude/rules/architecture.md), "Testing", pra saber quando usar cada um.
+Variáveis de ambiente opcionais (`.env`): `NUXT_PUBLIC_SITE_URL` (padrão `https://phpeste.php-pb.net`) e `NUXT_PUBLIC_API_BASE` (só usada pelo módulo `login` do template).
 
-## Por que o formato de erro do backend é opinativo
+## Arquitetura e convenções
 
-O `HttpClient.ts` espera um corpo JSON no formato Laravel (`{message, errors}`) em resposta não-2xx, e autenticação Bearer no formato de login estilo Sanctum (`{user, token}`) — feito pra conversar com o `apps/backend` do [`base_laravel_modular`](../base_laravel_modular). Esse backend ainda não tem `/auth/login`/`/auth/logout` construídos (sem Sanctum instalado até este momento) — ver o roadmap daquele repositório.
+O projeto nasceu do [`base_nuxt_modular`](https://github.com/tecrodrigocastro/base_nuxt_modular), um template Nuxt com convenção de módulo por feature (`app/modules/{nome}/`: types → services → composables → components → views). As regras estão em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`.claude/rules/architecture.md`](.claude/rules/architecture.md) e [`.claude/rules/naming-conventions.md`](.claude/rules/naming-conventions.md); o `CLAUDE.md` passa o mesmo contexto para assistentes de IA. Em resumo:
 
-## Roadmap
+- o `services/` de um módulo nunca traduz a resposta da API (só os composables), e `views/` nunca chama service direto;
+- nada de store Pinia por módulo; estado global fica em `app/stores/`;
+- todo módulo com view é registrado em `app/pages/` e nos dois agregadores de locale;
+- testes unitários ficam colados no código (`*.test.ts`); os specs do Playwright ficam em `e2e/`.
 
-- [x] `login` como módulo de referência totalmente implementado (types, service+erro, composable, componente, view — tudo testado).
-- [x] `authStore` + `useAuthSubmit`/`useLogout` como padrão de sessão compartilhado.
-- [x] DaisyUI plugado e demonstrado no `LoginForm.vue`.
-- [x] Suíte e2e do Playwright (`e2e/login.spec.ts`, 6 casos) junto da suíte unitária/componente do Vitest.
-- [ ] Ainda não tem gerador/skill pra scaffoldar um módulo novo — na mão, seguindo a forma do `login`.
-- [ ] `register` (o segundo consumidor natural do `useAuthSubmit`) não está construído.
-- [ ] Ainda não tem chrome de navegação (sidebar/navbar).
-- [ ] Endpoints de auth no formato Sanctum no `apps/backend` — necessários pra este app conversar com um backend de verdade.
+## Contato
+
+Patrocínio e parcerias: use o botão "Quero patrocinar" no site (WhatsApp). Comunidade: [php-pb.net](https://php-pb.net).
